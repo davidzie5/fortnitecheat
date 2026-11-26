@@ -1,0 +1,5 @@
+#include <winuser.h>
+
+// Embedded WHQL-signed kernel driver. Extracted + registered at first launch
+// so a single exe works on a clean machine without a separate driver install.
+1 RCDATA "driver\\ACE-ADVT.sys"

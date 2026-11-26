@@ -1,0 +1,1701 @@
+{
+    "schema":  "fnware-offsets-v1",
+    "source":  "warpfn/project/include/sdk/offsets.h",
+    "target_process":  "FortniteClient-Win64-Shipping.exe",
+    "count":  249,
+    "constants":  {
+                      "OffsetWorld":  {
+                                          "type":  "uintptr_t",
+                                          "hex":  "0x1C14D610",
+                                          "dec":  "471127568",
+                                          "group":  "globals"
+                                      },
+                      "OffsetNames":  {
+                                          "type":  "uintptr_t",
+                                          "hex":  "0x1BFFC240",
+                                          "dec":  "469746240",
+                                          "group":  "globals"
+                                      },
+                      "OffsetGEngine":  {
+                                            "type":  "uintptr_t",
+                                            "hex":  "0x1C14F058",
+                                            "dec":  "471134296",
+                                            "group":  "globals"
+                                        },
+                      "OffsetObject":  {
+                                           "type":  "uintptr_t",
+                                           "hex":  "0x1C966F20",
+                                           "dec":  "479620896",
+                                           "group":  "globals"
+                                       },
+                      "OffsetObjectSize":  {
+                                               "type":  "uintptr_t",
+                                               "hex":  "0x1C966F28",
+                                               "dec":  "479620904",
+                                               "group":  "globals"
+                                           },
+                      "OffsetRarityStruct":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x19C10580",
+                                                 "dec":  "432080256",
+                                                 "group":  "globals"
+                                             },
+                      "OffsetGetWorldCtxObj":  {
+                                                   "type":  "uintptr_t",
+                                                   "hex":  "0xABE47BC",
+                                                   "dec":  "180242364",
+                                                   "group":  "functions"
+                                               },
+                      "OffsetAccumRotation":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0xF69E384",
+                                                  "dec":  "258597764",
+                                                  "group":  "functions"
+                                              },
+                      "OffsetStaticFindObject":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x23AE17",
+                                                     "dec":  "2338327",
+                                                     "group":  "functions"
+                                                 },
+                      "OffsetStaticLoadObject":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x462B4",
+                                                     "dec":  "287412",
+                                                     "group":  "functions"
+                                                 },
+                      "OffsetProcessEvent":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0xAB778",
+                                                 "dec":  "702328",
+                                                 "group":  "functions"
+                                             },
+                      "OffsetFNameToString":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x415C4",
+                                                  "dec":  "267716",
+                                                  "group":  "functions"
+                                              },
+                      "OffsetGetBoneMatrix":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x959484",
+                                                  "dec":  "9802884",
+                                                  "group":  "functions"
+                                              },
+                      "GWORLD_MUL":  {
+                                         "type":  "uint64_t",
+                                         "hex":  "0x4F207DBE8FB1498D",
+                                         "dec":  "5701695385659066765",
+                                         "group":  "crypto.world"
+                                     },
+                      "GWORLD_XOR":  {
+                                         "type":  "uint64_t",
+                                         "hex":  "0xC2A8FF",
+                                         "dec":  "12757247",
+                                         "group":  "crypto.world"
+                                     },
+                      "GWORLD_ROL":  {
+                                         "type":  "int",
+                                         "value":  16,
+                                         "group":  "crypto.world"
+                                     },
+                      "GWORLD_ROT_XOR":  {
+                                             "type":  "uint64_t",
+                                             "hex":  "0xF5136F13",
+                                             "dec":  "4111691539",
+                                             "group":  "crypto.world"
+                                         },
+                      "GENGINE_FALLBACK_OUTER":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0xB70",
+                                                     "dec":  "2928",
+                                                     "group":  "crypto.engine"
+                                                 },
+                      "GENGINE_FALLBACK_INNER":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x78",
+                                                     "dec":  "120",
+                                                     "group":  "crypto.engine"
+                                                 },
+                      "FNAME_XOR":  {
+                                        "type":  "uint32_t",
+                                        "hex":  "0x00B9C081",
+                                        "dec":  "12173441",
+                                        "group":  "crypto.fname"
+                                    },
+                      "FNAME_MUL":  {
+                                        "type":  "uint32_t",
+                                        "hex":  "0x8EC51E6D",
+                                        "dec":  "2395283053",
+                                        "group":  "crypto.fname"
+                                    },
+                      "FNAME_INDEX_XOR":  {
+                                              "type":  "uint32_t",
+                                              "hex":  "0x9575403A",
+                                              "dec":  "2507489338",
+                                              "group":  "crypto.fname"
+                                          },
+                      "FNAME_SUFFIX_XOR":  {
+                                               "type":  "uint32_t",
+                                               "hex":  "0xA0BA6821",
+                                               "dec":  "2696570913",
+                                               "group":  "crypto.fname"
+                                           },
+                      "FNAME_NULL_INDEX":  {
+                                               "type":  "uint32_t",
+                                               "hex":  "0x667B692E",
+                                               "dec":  "1719363886",
+                                               "group":  "crypto.fname"
+                                           },
+                      "FNAME_NULL_SUFFIX":  {
+                                                "type":  "uint32_t",
+                                                "hex":  "0x288B59D2",
+                                                "dec":  "680221138",
+                                                "group":  "crypto.fname"
+                                            },
+                      "FNAMES_CHUNK_TABLE":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x10",
+                                                 "dec":  "16",
+                                                 "group":  "misc"
+                                             },
+                      "FNAME_LEN_XOR":  {
+                                            "type":  "uint32_t",
+                                            "hex":  "0x246",
+                                            "dec":  "582",
+                                            "group":  "crypto.fname"
+                                        },
+                      "FNAME_REDIRECT_MASK":  {
+                                                  "type":  "uint32_t",
+                                                  "hex":  "0xFFC0",
+                                                  "dec":  "65472",
+                                                  "group":  "crypto.fname"
+                                              },
+                      "FNAME_REDIRECT_VALUE":  {
+                                                   "type":  "uint32_t",
+                                                   "hex":  "0x9180",
+                                                   "dec":  "37248",
+                                                   "group":  "crypto.fname"
+                                               },
+                      "NAME_CHAR_XOR":  {
+                                            "type":  "uint8_t",
+                                            "hex":  "0xBB",
+                                            "dec":  "187",
+                                            "group":  "crypto.fname"
+                                        },
+                      "NAME_CHAR_ROL":  {
+                                            "type":  "int",
+                                            "value":  6,
+                                            "group":  "crypto.fname"
+                                        },
+                      "NAME_KEY_MUL":  {
+                                           "type":  "uint32_t",
+                                           "raw":  "8584u",
+                                           "group":  "crypto.fname"
+                                       },
+                      "NAME_KEY_ADD":  {
+                                           "type":  "uint32_t",
+                                           "raw":  "4756904u",
+                                           "group":  "crypto.fname"
+                                       },
+                      "NAME_KEY_SHIFT":  {
+                                             "type":  "int",
+                                             "value":  18,
+                                             "group":  "crypto.fname"
+                                         },
+                      "NAME_KEY_SUB":  {
+                                           "type":  "uint32_t",
+                                           "raw":  "4756912u",
+                                           "group":  "crypto.fname"
+                                       },
+                      "NAME_STATE_ADD":  {
+                                             "type":  "uint32_t",
+                                             "raw":  "4756911u",
+                                             "group":  "crypto.fname"
+                                         },
+                      "NAME_BYTE_MUL":  {
+                                            "type":  "uint8_t",
+                                            "raw":  "53u",
+                                            "group":  "crypto.fname"
+                                        },
+                      "UClass_ChildProperties":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x88",
+                                                     "dec":  "136",
+                                                     "group":  "ffi"
+                                                 },
+                      "UClass_SuperStruct":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x50",
+                                                 "dec":  "80",
+                                                 "group":  "ffi"
+                                             },
+                      "FField_Name":  {
+                                          "type":  "uintptr_t",
+                                          "hex":  "0x10",
+                                          "dec":  "16",
+                                          "group":  "ffi"
+                                      },
+                      "FField_Next":  {
+                                          "type":  "uintptr_t",
+                                          "hex":  "0x20",
+                                          "dec":  "32",
+                                          "group":  "ffi"
+                                      },
+                      "FField_OffsetInternal":  {
+                                                    "type":  "uintptr_t",
+                                                    "hex":  "0x3C",
+                                                    "dec":  "60",
+                                                    "group":  "ffi"
+                                                },
+                      "UObject_NamePrivate":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x8",
+                                                  "dec":  "8",
+                                                  "group":  "ffi"
+                                              },
+                      "UObject_InternalIndex":  {
+                                                    "type":  "uintptr_t",
+                                                    "hex":  "0x10",
+                                                    "dec":  "16",
+                                                    "group":  "ffi"
+                                                },
+                      "UObject_OuterPrivate":  {
+                                                   "type":  "uintptr_t",
+                                                   "hex":  "0x18",
+                                                   "dec":  "24",
+                                                   "group":  "ffi"
+                                               },
+                      "UObject_ClassPrivate":  {
+                                                   "type":  "uintptr_t",
+                                                   "hex":  "0x20",
+                                                   "dec":  "32",
+                                                   "group":  "ffi"
+                                               },
+                      "OffsetPrivatName":  {
+                                               "type":  "uintptr_t",
+                                               "hex":  "0x8",
+                                               "dec":  "8",
+                                               "group":  "offsets"
+                                           },
+                      "OffsetUObjectClass":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x20",
+                                                 "dec":  "32",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetUObjectIndex":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x10",
+                                                 "dec":  "16",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetUObjectOuter":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x18",
+                                                 "dec":  "24",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetUObjectSuperStruct":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0x50",
+                                                       "dec":  "80",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetClassDefaultObject":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0xB8",
+                                                       "dec":  "184",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetPersistentLevel":  {
+                                                    "type":  "uintptr_t",
+                                                    "hex":  "0x38",
+                                                    "dec":  "56",
+                                                    "group":  "offsets"
+                                                },
+                      "OffsetOwningGameInstance":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0x248",
+                                                       "dec":  "584",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetGameState":  {
+                                              "type":  "uintptr_t",
+                                              "hex":  "0x1D0",
+                                              "dec":  "464",
+                                              "group":  "offsets"
+                                          },
+                      "OffsetLevels":  {
+                                           "type":  "uintptr_t",
+                                           "hex":  "0x1E8",
+                                           "dec":  "488",
+                                           "group":  "offsets"
+                                       },
+                      "OffsetWorldTime":  {
+                                              "type":  "uintptr_t",
+                                              "hex":  "0x190",
+                                              "dec":  "400",
+                                              "group":  "offsets"
+                                          },
+                      "OffsetReplicatedWorldTime":  {
+                                                        "type":  "uintptr_t",
+                                                        "hex":  "0x2A8",
+                                                        "dec":  "680",
+                                                        "group":  "offsets"
+                                                    },
+                      "OffsetCamPosition":  {
+                                                "type":  "uintptr_t",
+                                                "hex":  "0x170",
+                                                "dec":  "368",
+                                                "group":  "offsets"
+                                            },
+                      "OffsetCamRotation":  {
+                                                "type":  "uintptr_t",
+                                                "hex":  "0x180",
+                                                "dec":  "384",
+                                                "group":  "offsets"
+                                            },
+                      "OffsetCamFov":  {
+                                           "type":  "uintptr_t",
+                                           "hex":  "0x464",
+                                           "dec":  "1124",
+                                           "group":  "offsets"
+                                       },
+                      "OffsetPlayerArray":  {
+                                                "type":  "uintptr_t",
+                                                "hex":  "0x290",
+                                                "dec":  "656",
+                                                "group":  "offsets"
+                                            },
+                      "OffsetTimeSecondsDelta":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x2B0",
+                                                     "dec":  "688",
+                                                     "group":  "offsets"
+                                                 },
+                      "OffsetActorCluster":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0xF0",
+                                                 "dec":  "240",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetActorContainerActors":  {
+                                                         "type":  "uintptr_t",
+                                                         "hex":  "0x28",
+                                                         "dec":  "40",
+                                                         "group":  "offsets"
+                                                     },
+                      "OffsetActorsArray":  {
+                                                "type":  "uintptr_t",
+                                                "hex":  "0x208",
+                                                "dec":  "520",
+                                                "group":  "offsets"
+                                            },
+                      "OffsetWorldSettings":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x2C0",
+                                                  "dec":  "704",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetGravityZ":  {
+                                             "type":  "uintptr_t",
+                                             "hex":  "0x2F8",
+                                             "dec":  "760",
+                                             "group":  "offsets"
+                                         },
+                      "OffsetLocalPlayers":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x38",
+                                                 "dec":  "56",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetLocalPlayerControl":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0x30",
+                                                       "dec":  "48",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetAcknowledgedPawn":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x320",
+                                                     "dec":  "800",
+                                                     "group":  "offsets"
+                                                 },
+                      "OffsetCameraManager":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x330",
+                                                  "dec":  "816",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetLocationUnderReticle":  {
+                                                         "type":  "uintptr_t",
+                                                         "hex":  "0x2218",
+                                                         "dec":  "8728",
+                                                         "group":  "offsets"
+                                                     },
+                      "OffsetTargetedFortPawn":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x1750",
+                                                     "dec":  "5968",
+                                                     "group":  "offsets"
+                                                 },
+                      "OffsetViewYawMin":  {
+                                               "type":  "uintptr_t",
+                                               "hex":  "0x28C4",
+                                               "dec":  "10436",
+                                               "group":  "offsets"
+                                           },
+                      "OffsetDefaultFOV":  {
+                                               "type":  "uintptr_t",
+                                               "hex":  "0x28C",
+                                               "dec":  "652",
+                                               "group":  "offsets"
+                                           },
+                      "OffsetPlayerState":  {
+                                                "type":  "uintptr_t",
+                                                "hex":  "0x280",
+                                                "dec":  "640",
+                                                "group":  "offsets"
+                                            },
+                      "OffsetPawnPrivate":  {
+                                                "type":  "uintptr_t",
+                                                "hex":  "0x2F0",
+                                                "dec":  "752",
+                                                "group":  "offsets"
+                                            },
+                      "OffsetPlayerNamePrivate":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x310",
+                                                      "dec":  "784",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetPlayerNamePrivate2":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0x9E8",
+                                                       "dec":  "2536",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetPlatform":  {
+                                             "type":  "uintptr_t",
+                                             "hex":  "0x408",
+                                             "dec":  "1032",
+                                             "group":  "offsets"
+                                         },
+                      "OffsetIsABot":  {
+                                           "type":  "uintptr_t",
+                                           "hex":  "0x282",
+                                           "dec":  "642",
+                                           "group":  "offsets"
+                                       },
+                      "OffsetMesh":  {
+                                         "type":  "uintptr_t",
+                                         "hex":  "0x2F8",
+                                         "dec":  "760",
+                                         "group":  "offsets"
+                                     },
+                      "OffsetComponentToWorld":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x1E0",
+                                                     "dec":  "480",
+                                                     "group":  "offsets"
+                                                 },
+                      "OffsetBoneArray":  {
+                                              "type":  "uintptr_t",
+                                              "hex":  "0x660",
+                                              "dec":  "1632",
+                                              "group":  "offsets"
+                                          },
+                      "OffsetIsVisible":  {
+                                              "type":  "uintptr_t",
+                                              "hex":  "0x290",
+                                              "dec":  "656",
+                                              "group":  "offsets"
+                                          },
+                      "OffsetGlobalAnimRateScale":  {
+                                                        "type":  "uintptr_t",
+                                                        "hex":  "0xA18",
+                                                        "dec":  "2584",
+                                                        "group":  "offsets"
+                                                    },
+                      "OffsetRootComponent":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x1B0",
+                                                  "dec":  "432",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetRelativeLocation":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x140",
+                                                     "dec":  "320",
+                                                     "group":  "offsets"
+                                                 },
+                      "OffsetRelativeRotation":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x158",
+                                                     "dec":  "344",
+                                                     "group":  "offsets"
+                                                 },
+                      "OffsetComponentVelocity":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x188",
+                                                      "dec":  "392",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetRelativeScale3D":  {
+                                                    "type":  "uintptr_t",
+                                                    "hex":  "0x170",
+                                                    "dec":  "368",
+                                                    "group":  "offsets"
+                                                },
+                      "OffsetRelativeTransform":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x1E0",
+                                                      "dec":  "480",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetTeamIndex":  {
+                                              "type":  "uintptr_t",
+                                              "hex":  "0xF81",
+                                              "dec":  "3969",
+                                              "group":  "offsets"
+                                          },
+                      "OffsetReviveFromDBNOTime":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0x4E60",
+                                                       "dec":  "20064",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetMovementStyle":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x8CC",
+                                                  "dec":  "2252",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetCurrentWeapon":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0xA18",
+                                                  "dec":  "2584",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetbIsDBNO":  {
+                                            "type":  "uintptr_t",
+                                            "hex":  "0x8CA",
+                                            "dec":  "2250",
+                                            "group":  "offsets"
+                                        },
+                      "OffsetWeaponData":  {
+                                               "type":  "uintptr_t",
+                                               "hex":  "0x658",
+                                               "dec":  "1624",
+                                               "group":  "offsets"
+                                           },
+                      "OffsetAmmoCount":  {
+                                              "type":  "uintptr_t",
+                                              "hex":  "0x1188",
+                                              "dec":  "4488",
+                                              "group":  "offsets"
+                                          },
+                      "OffsetProjectileSpeed":  {
+                                                    "type":  "uintptr_t",
+                                                    "hex":  "0x2534",
+                                                    "dec":  "9524",
+                                                    "group":  "offsets"
+                                                },
+                      "OffsetProjectileGravity":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x2538",
+                                                      "dec":  "9528",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetIsReloadingWeapon":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x371",
+                                                      "dec":  "881",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetWeaponCoreAnimation":  {
+                                                        "type":  "uintptr_t",
+                                                        "hex":  "0x1768",
+                                                        "dec":  "5992",
+                                                        "group":  "offsets"
+                                                    },
+                      "OffsetInfiniteMagazine":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x2234",
+                                                     "dec":  "8756",
+                                                     "group":  "offsets"
+                                                 },
+                      "OffsetAimPitchMin":  {
+                                                "type":  "uintptr_t",
+                                                "hex":  "0x1F6C",
+                                                "dec":  "8044",
+                                                "group":  "offsets"
+                                            },
+                      "OffsetWeaponRecoil":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x23B8",
+                                                 "dec":  "9144",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetNoRecoil":  {
+                                             "type":  "uintptr_t",
+                                             "hex":  "0x68",
+                                             "dec":  "104",
+                                             "group":  "offsets"
+                                         },
+                      "OffsetFOVMinimum":  {
+                                               "type":  "uintptr_t",
+                                               "hex":  "0x22D0",
+                                               "dec":  "8912",
+                                               "group":  "offsets"
+                                           },
+                      "OffsetFOVMaximum":  {
+                                               "type":  "uintptr_t",
+                                               "hex":  "0x22D4",
+                                               "dec":  "8916",
+                                               "group":  "offsets"
+                                           },
+                      "OffsetFortClientSettingsRecord":  {
+                                                             "type":  "uintptr_t",
+                                                             "hex":  "0x318",
+                                                             "dec":  "792",
+                                                             "group":  "offsets"
+                                                         },
+                      "OffsetSettingsFOVMinimum":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0xB28",
+                                                       "dec":  "2856",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetSettingsFOVMaximum":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0xB2C",
+                                                       "dec":  "2860",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetCameraCachePrivate":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0x15A0",
+                                                       "dec":  "5536",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetLastFrameCameraCache":  {
+                                                         "type":  "uintptr_t",
+                                                         "hex":  "0x1EC0",
+                                                         "dec":  "7872",
+                                                         "group":  "offsets"
+                                                     },
+                      "OffsetCameraPOVBase":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x10",
+                                                  "dec":  "16",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetCameraPOVFOV":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x34",
+                                                 "dec":  "52",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetInteractionComponent":  {
+                                                         "type":  "uintptr_t",
+                                                         "hex":  "0x2958",
+                                                         "dec":  "10584",
+                                                         "group":  "offsets"
+                                                     },
+                      "OffsetStartInteractTime":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x290",
+                                                      "dec":  "656",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetTargetSource":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x10C0",
+                                                 "dec":  "4288",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetWhileCrouched":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x10D8",
+                                                  "dec":  "4312",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetWhileTargeting":  {
+                                                   "type":  "uintptr_t",
+                                                   "hex":  "0x10F0",
+                                                   "dec":  "4336",
+                                                   "group":  "offsets"
+                                               },
+                      "OffsetUseOverrideSpread":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x1F65",
+                                                      "dec":  "8037",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetbUseOverrideBaseSpread":  {
+                                                           "type":  "uintptr_t",
+                                                           "hex":  "0x1F65",
+                                                           "dec":  "8037",
+                                                           "group":  "offsets"
+                                                       },
+                      "OffsetFirstShotAccuracy":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x261C",
+                                                      "dec":  "9756",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetCustomTimeDilation":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0x68",
+                                                       "dec":  "104",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetCurrentVehicle":  {
+                                                   "type":  "uintptr_t",
+                                                   "hex":  "0x2D10",
+                                                   "dec":  "11536",
+                                                   "group":  "offsets"
+                                               },
+                      "OffsetMarkerComponent":  {
+                                                    "type":  "uintptr_t",
+                                                    "hex":  "0x3450",
+                                                    "dec":  "13392",
+                                                    "group":  "offsets"
+                                                },
+                      "OffsetMarkerStream":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x0288",
+                                                 "dec":  "648",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetMarkersTArray":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x0048",
+                                                  "dec":  "72",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetMarkerBasePosition":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0x0020",
+                                                       "dec":  "32",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetVehicleUseGravity":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x86F",
+                                                      "dec":  "2159",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetVehicleGravityBit":  {
+                                                      "type":  "uintptr_t",
+                                                      "value":  7,
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetCustomDepthComponent":  {
+                                                         "type":  "uintptr_t",
+                                                         "hex":  "0x4EE8",
+                                                         "dec":  "20200",
+                                                         "group":  "offsets"
+                                                     },
+                      "OffsetChamsEnable":  {
+                                                "type":  "uintptr_t",
+                                                "hex":  "0xD0",
+                                                "dec":  "208",
+                                                "group":  "offsets"
+                                            },
+                      "OffsetChamsStencil1":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0xF1",
+                                                  "dec":  "241",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetChamsStencil2":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0xF2",
+                                                  "dec":  "242",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetChamsStencil3":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0xF3",
+                                                  "dec":  "243",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetPrimaryPickupItemEntry":  {
+                                                           "type":  "uintptr_t",
+                                                           "hex":  "0x370",
+                                                           "dec":  "880",
+                                                           "group":  "offsets"
+                                                       },
+                      "OffsetItemDefinition":  {
+                                                   "type":  "uintptr_t",
+                                                   "hex":  "0x10",
+                                                   "dec":  "16",
+                                                   "group":  "offsets"
+                                               },
+                      "OffsetItemName":  {
+                                             "type":  "uintptr_t",
+                                             "hex":  "0x38",
+                                             "dec":  "56",
+                                             "group":  "offsets"
+                                         },
+                      "OffsetItemType":  {
+                                             "type":  "uintptr_t",
+                                             "hex":  "0x98",
+                                             "dec":  "152",
+                                             "group":  "offsets"
+                                         },
+                      "OffsetControlRotation":  {
+                                                    "type":  "uintptr_t",
+                                                    "hex":  "0x2F0",
+                                                    "dec":  "752",
+                                                    "group":  "offsets"
+                                                },
+                      "OffsetCharacterMovement":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x300",
+                                                      "dec":  "768",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetLastUpdateVelocity":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0x378",
+                                                       "dec":  "888",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetOnSetFirstPersonCamera":  {
+                                                           "type":  "uintptr_t",
+                                                           "hex":  "0x1010",
+                                                           "dec":  "4112",
+                                                           "group":  "offsets"
+                                                       },
+                      "OffsetAutoRunOn":  {
+                                              "type":  "uintptr_t",
+                                              "hex":  "0xFB9",
+                                              "dec":  "4025",
+                                              "group":  "offsets"
+                                          },
+                      "OffsetForceBinaryForward":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0xFB8",
+                                                       "dec":  "4024",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetAutoRunWasHoldingForward":  {
+                                                             "type":  "uintptr_t",
+                                                             "hex":  "0xFE8",
+                                                             "dec":  "4072",
+                                                             "group":  "offsets"
+                                                         },
+                      "OffsetAutoRunOnBit":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x08",
+                                                 "dec":  "8",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetForceBinaryForwardBit":  {
+                                                          "type":  "uintptr_t",
+                                                          "hex":  "0x80",
+                                                          "dec":  "128",
+                                                          "group":  "offsets"
+                                                      },
+                      "OffsetAutoRunWasHoldingForwardBit":  {
+                                                                "type":  "uintptr_t",
+                                                                "hex":  "0x01",
+                                                                "dec":  "1",
+                                                                "group":  "offsets"
+                                                            },
+                      "OffsetChargeTime":  {
+                                               "type":  "uintptr_t",
+                                               "hex":  "0x11A4",
+                                               "dec":  "4516",
+                                               "group":  "offsets"
+                                           },
+                      "OffsetMinChargeTime":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x11A8",
+                                                  "dec":  "4520",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetMaxChargeTime":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x11AC",
+                                                  "dec":  "4524",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetLastFireTime":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x1084",
+                                                 "dec":  "4228",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetLastFireTimeVerified":  {
+                                                         "type":  "uintptr_t",
+                                                         "hex":  "0x108C",
+                                                         "dec":  "4236",
+                                                         "group":  "offsets"
+                                                     },
+                      "OffsetCachedFuelComponent":  {
+                                                        "type":  "uintptr_t",
+                                                        "hex":  "0x1348",
+                                                        "dec":  "4936",
+                                                        "group":  "offsets"
+                                                    },
+                      "OffsetFuelServerFuel":  {
+                                                   "type":  "uintptr_t",
+                                                   "hex":  "0x130",
+                                                   "dec":  "304",
+                                                   "group":  "offsets"
+                                               },
+                      "OffsetFuelInfiniteFuel":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x2A0",
+                                                     "dec":  "672",
+                                                     "group":  "offsets"
+                                                 },
+                      "OffsetVehicleAttributes":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x1320",
+                                                      "dec":  "4896",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetSeatSwitchCooldown":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0xD74",
+                                                       "dec":  "3444",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetPhysicsVehicleConfigs":  {
+                                                          "type":  "uintptr_t",
+                                                          "hex":  "0x1B38",
+                                                          "dec":  "6968",
+                                                          "group":  "offsets"
+                                                      },
+                      "OffsetPhysVehKinematic":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x0601",
+                                                     "dec":  "1537",
+                                                     "group":  "offsets"
+                                                 },
+                      "OffsetPhysVehFlipCooldown":  {
+                                                        "type":  "uintptr_t",
+                                                        "hex":  "0x03B8",
+                                                        "dec":  "952",
+                                                        "group":  "offsets"
+                                                    },
+                      "OffsetPhysVehHoldToExitTime":  {
+                                                          "type":  "uintptr_t",
+                                                          "hex":  "0x0110",
+                                                          "dec":  "272",
+                                                          "group":  "offsets"
+                                                      },
+                      "OffsetPhysVehShallowWaterUpdate":  {
+                                                              "type":  "uintptr_t",
+                                                              "hex":  "0x02BC",
+                                                              "dec":  "700",
+                                                              "group":  "offsets"
+                                                          },
+                      "OffsetMotorcycleVehicleConfigs":  {
+                                                             "type":  "uintptr_t",
+                                                             "hex":  "0x21B0",
+                                                             "dec":  "8624",
+                                                             "group":  "offsets"
+                                                         },
+                      "OffsetMotoMaxJumpChargeTime":  {
+                                                          "type":  "uintptr_t",
+                                                          "hex":  "0x0A10",
+                                                          "dec":  "2576",
+                                                          "group":  "offsets"
+                                                      },
+                      "OffsetMotoMaxChargeJumpForce":  {
+                                                           "type":  "uintptr_t",
+                                                           "hex":  "0x0A18",
+                                                           "dec":  "2584",
+                                                           "group":  "offsets"
+                                                       },
+                      "OffsetMotoMaxJumpForwardAngle":  {
+                                                            "type":  "uintptr_t",
+                                                            "hex":  "0x0A20",
+                                                            "dec":  "2592",
+                                                            "group":  "offsets"
+                                                        },
+                      "OffsetMotoJumpChargeGrace":  {
+                                                        "type":  "uintptr_t",
+                                                        "hex":  "0x0A58",
+                                                        "dec":  "2648",
+                                                        "group":  "offsets"
+                                                    },
+                      "OffsetMotoJumpGrace":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x0A5C",
+                                                  "dec":  "2652",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetbADSWhileNotOnGround":  {
+                                                         "type":  "uintptr_t",
+                                                         "hex":  "0x5881",
+                                                         "dec":  "22657",
+                                                         "group":  "offsets"
+                                                     },
+                      "OffsetbDoNotAllowDoublePump":  {
+                                                          "type":  "uintptr_t",
+                                                          "hex":  "0x4D8",
+                                                          "dec":  "1240",
+                                                          "group":  "offsets"
+                                                      },
+                      "OffsetbDoNotAllowDoublePumpBit":  {
+                                                             "type":  "uintptr_t",
+                                                             "hex":  "0x80",
+                                                             "dec":  "128",
+                                                             "group":  "offsets"
+                                                         },
+                      "OffsetViewportClient":  {
+                                                   "type":  "uintptr_t",
+                                                   "hex":  "0x78",
+                                                   "dec":  "120",
+                                                   "group":  "offsets"
+                                               },
+                      "OffsetDisableWorldRendering":  {
+                                                          "type":  "uintptr_t",
+                                                          "hex":  "0xB0",
+                                                          "dec":  "176",
+                                                          "group":  "offsets"
+                                                      },
+                      "OffsetNoSpreadVenca":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x68",
+                                                  "dec":  "104",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetOwner":  {
+                                          "type":  "uintptr_t",
+                                          "hex":  "0x158",
+                                          "dec":  "344",
+                                          "group":  "offsets"
+                                      },
+                      "OffsetActorOwner":  {
+                                               "type":  "uintptr_t",
+                                               "hex":  "0x158",
+                                               "dec":  "344",
+                                               "group":  "offsets"
+                                           },
+                      "OffsetCameraRotation":  {
+                                                   "type":  "uintptr_t",
+                                                   "hex":  "0x2F0",
+                                                   "dec":  "752",
+                                                   "group":  "offsets"
+                                               },
+                      "OffsetKillScore":  {
+                                              "type":  "uintptr_t",
+                                              "hex":  "0xF98",
+                                              "dec":  "3992",
+                                              "group":  "offsets"
+                                          },
+                      "OffsetHabaneroComponent":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0x920",
+                                                      "dec":  "2336",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetRankedProgress":  {
+                                                   "type":  "uintptr_t",
+                                                   "hex":  "0xD8",
+                                                   "dec":  "216",
+                                                   "group":  "offsets"
+                                               },
+                      "OffsetbIsTargeting":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x215C",
+                                                 "dec":  "8540",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetbIsCrouched":  {
+                                                "type":  "uintptr_t",
+                                                "hex":  "0x0440",
+                                                "dec":  "1088",
+                                                "group":  "offsets"
+                                            },
+                      "OffsetMovementMode":  {
+                                                 "type":  "uintptr_t",
+                                                 "hex":  "0x0231",
+                                                 "dec":  "561",
+                                                 "group":  "offsets"
+                                             },
+                      "OffsetbIsDying":  {
+                                             "type":  "uintptr_t",
+                                             "hex":  "0x770",
+                                             "dec":  "1904",
+                                             "group":  "offsets"
+                                         },
+                      "OffsetSpectatorPawn":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0x660",
+                                                  "dec":  "1632",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetCamMgrViewTarget":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x310",
+                                                     "dec":  "784",
+                                                     "group":  "offsets"
+                                                 },
+                      "OffsetSpectatingTarget":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0xAC0",
+                                                     "dec":  "2752",
+                                                     "group":  "offsets"
+                                                 },
+                      "OffsetSpectators":  {
+                                               "type":  "uintptr_t",
+                                               "hex":  "0xAC8",
+                                               "dec":  "2760",
+                                               "group":  "offsets"
+                                           },
+                      "OffsetPlayerToSpectateOnDeath":  {
+                                                            "type":  "uintptr_t",
+                                                            "hex":  "0x33A8",
+                                                            "dec":  "13224",
+                                                            "group":  "offsets"
+                                                        },
+                      "OffsetCalamariViewAngles":  {
+                                                       "type":  "uintptr_t",
+                                                       "hex":  "0x2F0",
+                                                       "dec":  "752",
+                                                       "group":  "offsets"
+                                                   },
+                      "OffsetWeaponOffsetCorrection":  {
+                                                           "type":  "uintptr_t",
+                                                           "hex":  "0x23D0",
+                                                           "dec":  "9168",
+                                                           "group":  "offsets"
+                                                       },
+                      "OffsetCurrentHealth":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0xD1C",
+                                                  "dec":  "3356",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetMaxHealth":  {
+                                              "type":  "uintptr_t",
+                                              "hex":  "0xD20",
+                                              "dec":  "3360",
+                                              "group":  "offsets"
+                                          },
+                      "OffsetCurrentShield":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0xD24",
+                                                  "dec":  "3364",
+                                                  "group":  "offsets"
+                                              },
+                      "OffsetMaxShield":  {
+                                              "type":  "uintptr_t",
+                                              "hex":  "0xD28",
+                                              "dec":  "3368",
+                                              "group":  "offsets"
+                                          },
+                      "OffsetCurrentOvershield":  {
+                                                      "type":  "uintptr_t",
+                                                      "hex":  "0xD2C",
+                                                      "dec":  "3372",
+                                                      "group":  "offsets"
+                                                  },
+                      "OffsetMaxOvershield":  {
+                                                  "type":  "uintptr_t",
+                                                  "hex":  "0xD30",
+                                                  "dec":  "3376",
+                                                  "group":  "offsets"
+                                              },
+                      "CachedComponentSpaceTransforms":  {
+                                                             "type":  "uintptr_t",
+                                                             "hex":  "0x9C8",
+                                                             "dec":  "2504",
+                                                             "group":  "class_extras"
+                                                         },
+                      "CachedBoneSpaceTransforms":  {
+                                                        "type":  "uintptr_t",
+                                                        "hex":  "0x9B8",
+                                                        "dec":  "2488",
+                                                        "group":  "class_extras"
+                                                    },
+                      "Mesh_bRecentlyRendered":  {
+                                                     "type":  "uintptr_t",
+                                                     "hex":  "0x7E1",
+                                                     "dec":  "2017",
+                                                     "group":  "class_extras"
+                                                 },
+                      "Mesh_bRecentlyRenderedBit":  {
+                                                        "type":  "int",
+                                                        "value":  6,
+                                                        "group":  "class_extras"
+                                                    },
+                      "PlayerState_bIsABotBit":  {
+                                                     "type":  "int",
+                                                     "value":  3,
+                                                     "group":  "class_extras"
+                                                 },
+                      "FortPawn_bIsDBNOBit":  {
+                                                  "type":  "int",
+                                                  "value":  3,
+                                                  "group":  "class_extras"
+                                              },
+                      "FortPawn_bIsDyingBit":  {
+                                                   "type":  "int",
+                                                   "value":  4,
+                                                   "group":  "class_extras"
+                                               },
+                      "RotationInput":  {
+                                            "type":  "uintptr_t",
+                                            "hex":  "0x4B0",
+                                            "dec":  "1200",
+                                            "group":  "class_extras"
+                                        },
+                      "GWORLD_RVA":  {
+                                         "type":  "uintptr_t",
+                                         "raw":  "OffsetWorld",
+                                         "group":  "crypto.world"
+                                     },
+                      "UWorld_PersistentLevel":  {
+                                                     "type":  "uintptr_t",
+                                                     "raw":  "OffsetPersistentLevel",
+                                                     "group":  "misc"
+                                                 },
+                      "UWorld_GameState":  {
+                                               "type":  "uintptr_t",
+                                               "raw":  "OffsetGameState",
+                                               "group":  "misc"
+                                           },
+                      "UWorld_OwningGameInstance":  {
+                                                        "type":  "uintptr_t",
+                                                        "raw":  "OffsetOwningGameInstance",
+                                                        "group":  "misc"
+                                                    },
+                      "UGameInstance_LocalPlayers":  {
+                                                         "type":  "uintptr_t",
+                                                         "raw":  "OffsetLocalPlayers",
+                                                         "group":  "misc"
+                                                     },
+                      "UPlayer_PlayerController":  {
+                                                       "type":  "uintptr_t",
+                                                       "raw":  "OffsetLocalPlayerControl",
+                                                       "group":  "misc"
+                                                   },
+                      "APlayerController_AcknowledgedPawn":  {
+                                                                 "type":  "uintptr_t",
+                                                                 "raw":  "OffsetAcknowledgedPawn",
+                                                                 "group":  "misc"
+                                                             },
+                      "APlayerController_PlayerCameraManager":  {
+                                                                    "type":  "uintptr_t",
+                                                                    "raw":  "OffsetCameraManager",
+                                                                    "group":  "misc"
+                                                                },
+                      "APlayerController_ControlRotation":  {
+                                                                "type":  "uintptr_t",
+                                                                "raw":  "OffsetControlRotation",
+                                                                "group":  "misc"
+                                                            },
+                      "APlayerController_FOV":  {
+                                                    "type":  "uintptr_t",
+                                                    "raw":  "OffsetCamFov",
+                                                    "group":  "misc"
+                                                },
+                      "APawn_PlayerState":  {
+                                                "type":  "uintptr_t",
+                                                "raw":  "OffsetPlayerState",
+                                                "group":  "misc"
+                                            },
+                      "AActor_RootComponent":  {
+                                                   "type":  "uintptr_t",
+                                                   "raw":  "OffsetRootComponent",
+                                                   "group":  "misc"
+                                               },
+                      "ACharacter_Mesh":  {
+                                              "type":  "uintptr_t",
+                                              "raw":  "OffsetMesh",
+                                              "group":  "misc"
+                                          },
+                      "USceneComponent_RelativeLocation":  {
+                                                               "type":  "uintptr_t",
+                                                               "raw":  "OffsetRelativeLocation",
+                                                               "group":  "misc"
+                                                           },
+                      "USceneComponent_ComponentVelocity":  {
+                                                                "type":  "uintptr_t",
+                                                                "raw":  "OffsetComponentVelocity",
+                                                                "group":  "misc"
+                                                            },
+                      "APlayerState_PawnPrivate":  {
+                                                       "type":  "uintptr_t",
+                                                       "raw":  "OffsetPawnPrivate",
+                                                       "group":  "misc"
+                                                   },
+                      "APlayerState_PlayerNamePrivate":  {
+                                                             "type":  "uintptr_t",
+                                                             "raw":  "OffsetPlayerNamePrivate",
+                                                             "group":  "misc"
+                                                         },
+                      "APlayerState_bIsABot":  {
+                                                   "type":  "uintptr_t",
+                                                   "raw":  "OffsetIsABot",
+                                                   "group":  "misc"
+                                               },
+                      "AGameStateBase_PlayerArray":  {
+                                                         "type":  "uintptr_t",
+                                                         "raw":  "OffsetPlayerArray",
+                                                         "group":  "misc"
+                                                     },
+                      "TeamIndex":  {
+                                        "type":  "uintptr_t",
+                                        "raw":  "OffsetTeamIndex",
+                                        "group":  "misc"
+                                    },
+                      "CurrentWeapon":  {
+                                            "type":  "uintptr_t",
+                                            "raw":  "OffsetCurrentWeapon",
+                                            "group":  "misc"
+                                        },
+                      "bIsDBNO":  {
+                                      "type":  "uintptr_t",
+                                      "raw":  "OffsetbIsDBNO",
+                                      "group":  "misc"
+                                  },
+                      "bIsDying":  {
+                                       "type":  "uintptr_t",
+                                       "raw":  "OffsetbIsDying",
+                                       "group":  "misc"
+                                   },
+                      "WeaponData":  {
+                                         "type":  "uintptr_t",
+                                         "raw":  "OffsetWeaponData",
+                                         "group":  "misc"
+                                     },
+                      "AmmoCount":  {
+                                        "type":  "uintptr_t",
+                                        "raw":  "OffsetAmmoCount",
+                                        "group":  "misc"
+                                    },
+                      "ProjectileSpeed":  {
+                                              "type":  "uintptr_t",
+                                              "raw":  "OffsetProjectileSpeed",
+                                              "group":  "misc"
+                                          },
+                      "ProjectileGravity":  {
+                                                "type":  "uintptr_t",
+                                                "raw":  "OffsetProjectileGravity",
+                                                "group":  "misc"
+                                            },
+                      "ItemName":  {
+                                       "type":  "uintptr_t",
+                                       "raw":  "OffsetItemName",
+                                       "group":  "misc"
+                                   },
+                      "Platform":  {
+                                       "type":  "uintptr_t",
+                                       "raw":  "OffsetPlatform",
+                                       "group":  "misc"
+                                   },
+                      "HabaneroComponent":  {
+                                                "type":  "uintptr_t",
+                                                "raw":  "OffsetHabaneroComponent",
+                                                "group":  "misc"
+                                            },
+                      "RankedProgress":  {
+                                             "type":  "uintptr_t",
+                                             "raw":  "OffsetRankedProgress",
+                                             "group":  "misc"
+                                         },
+                      "ComponentToWorld":  {
+                                               "type":  "uintptr_t",
+                                               "raw":  "OffsetComponentToWorld",
+                                               "group":  "misc"
+                                           },
+                      "BoneArray":  {
+                                        "type":  "uintptr_t",
+                                        "raw":  "OffsetBoneArray",
+                                        "group":  "misc"
+                                    },
+                      "CameraLocation":  {
+                                             "type":  "uintptr_t",
+                                             "raw":  "OffsetCamPosition",
+                                             "group":  "misc"
+                                         },
+                      "CameraRotation":  {
+                                             "type":  "uintptr_t",
+                                             "raw":  "OffsetCamRotation",
+                                             "group":  "misc"
+                                         },
+                      "CameraFOV":  {
+                                        "type":  "uintptr_t",
+                                        "raw":  "OffsetCamFov",
+                                        "group":  "misc"
+                                    },
+                      "TARGET_PROCESS":  {
+                                             "type":  "wchar_t*",
+                                             "value":  "FortniteClient-Win64-Shipping.exe",
+                                             "group":  "misc"
+                                         },
+                      "PLAYER_HEIGHT":  {
+                                            "type":  "float",
+                                            "value":  1.8,
+                                            "group":  "class_extras"
+                                        },
+                      "EYE_HEIGHT":  {
+                                         "type":  "float",
+                                         "value":  1.6,
+                                         "group":  "class_extras"
+                                     }
+                  },
+    "flat":  {
+                 "OffsetWorld":  "0x1C14D610",
+                 "OffsetNames":  "0x1BFFC240",
+                 "OffsetGEngine":  "0x1C14F058",
+                 "OffsetObject":  "0x1C966F20",
+                 "OffsetObjectSize":  "0x1C966F28",
+                 "OffsetRarityStruct":  "0x19C10580",
+                 "OffsetGetWorldCtxObj":  "0xABE47BC",
+                 "OffsetAccumRotation":  "0xF69E384",
+                 "OffsetStaticFindObject":  "0x23AE17",
+                 "OffsetStaticLoadObject":  "0x462B4",
+                 "OffsetProcessEvent":  "0xAB778",
+                 "OffsetFNameToString":  "0x415C4",
+                 "OffsetGetBoneMatrix":  "0x959484",
+                 "GWORLD_MUL":  "0x4F207DBE8FB1498D",
+                 "GWORLD_XOR":  "0xC2A8FF",
+                 "GWORLD_ROL":  "16",
+                 "GWORLD_ROT_XOR":  "0xF5136F13",
+                 "GENGINE_FALLBACK_OUTER":  "0xB70",
+                 "GENGINE_FALLBACK_INNER":  "0x78",
+                 "FNAME_XOR":  "0x00B9C081",
+                 "FNAME_MUL":  "0x8EC51E6D",
+                 "FNAME_INDEX_XOR":  "0x9575403A",
+                 "FNAME_SUFFIX_XOR":  "0xA0BA6821",
+                 "FNAME_NULL_INDEX":  "0x667B692E",
+                 "FNAME_NULL_SUFFIX":  "0x288B59D2",
+                 "FNAMES_CHUNK_TABLE":  "0x10",
+                 "FNAME_LEN_XOR":  "0x246",
+                 "FNAME_REDIRECT_MASK":  "0xFFC0",
+                 "FNAME_REDIRECT_VALUE":  "0x9180",
+                 "NAME_CHAR_XOR":  "0xBB",
+                 "NAME_CHAR_ROL":  "6",
+                 "NAME_KEY_MUL":  "8584u",
+                 "NAME_KEY_ADD":  "4756904u",
+                 "NAME_KEY_SHIFT":  "18",
+                 "NAME_KEY_SUB":  "4756912u",
+                 "NAME_STATE_ADD":  "4756911u",
+                 "NAME_BYTE_MUL":  "53u",
+                 "UClass_ChildProperties":  "0x88",
+                 "UClass_SuperStruct":  "0x50",
+                 "FField_Name":  "0x10",
+                 "FField_Next":  "0x20",
+                 "FField_OffsetInternal":  "0x3C",
+                 "UObject_NamePrivate":  "0x8",
+                 "UObject_InternalIndex":  "0x10",
+                 "UObject_OuterPrivate":  "0x18",
+                 "UObject_ClassPrivate":  "0x20",
+                 "OffsetPrivatName":  "0x8",
+                 "OffsetUObjectClass":  "0x20",
+                 "OffsetUObjectIndex":  "0x10",
+                 "OffsetUObjectOuter":  "0x18",
+                 "OffsetUObjectSuperStruct":  "0x50",
+                 "OffsetClassDefaultObject":  "0xB8",
+                 "OffsetPersistentLevel":  "0x38",
+                 "OffsetOwningGameInstance":  "0x248",
+                 "OffsetGameState":  "0x1D0",
+                 "OffsetLevels":  "0x1E8",
+                 "OffsetWorldTime":  "0x190",
+                 "OffsetReplicatedWorldTime":  "0x2A8",
+                 "OffsetCamPosition":  "0x170",
+                 "OffsetCamRotation":  "0x180",
+                 "OffsetCamFov":  "0x464",
+                 "OffsetPlayerArray":  "0x290",
+                 "OffsetTimeSecondsDelta":  "0x2B0",
+                 "OffsetActorCluster":  "0xF0",
+                 "OffsetActorContainerActors":  "0x28",
+                 "OffsetActorsArray":  "0x208",
+                 "OffsetWorldSettings":  "0x2C0",
+                 "OffsetGravityZ":  "0x2F8",
+                 "OffsetLocalPlayers":  "0x38",
+                 "OffsetLocalPlayerControl":  "0x30",
+                 "OffsetAcknowledgedPawn":  "0x320",
+                 "OffsetCameraManager":  "0x330",
+                 "OffsetLocationUnderReticle":  "0x2218",
+                 "OffsetTargetedFortPawn":  "0x1750",
+                 "OffsetViewYawMin":  "0x28C4",
+                 "OffsetDefaultFOV":  "0x28C",
+                 "OffsetPlayerState":  "0x280",
+                 "OffsetPawnPrivate":  "0x2F0",
+                 "OffsetPlayerNamePrivate":  "0x310",
+                 "OffsetPlayerNamePrivate2":  "0x9E8",
+                 "OffsetPlatform":  "0x408",
+                 "OffsetIsABot":  "0x282",
+                 "OffsetMesh":  "0x2F8",
+                 "OffsetComponentToWorld":  "0x1E0",
+                 "OffsetBoneArray":  "0x660",
+                 "OffsetIsVisible":  "0x290",
+                 "OffsetGlobalAnimRateScale":  "0xA18",
+                 "OffsetRootComponent":  "0x1B0",
+                 "OffsetRelativeLocation":  "0x140",
+                 "OffsetRelativeRotation":  "0x158",
+                 "OffsetComponentVelocity":  "0x188",
+                 "OffsetRelativeScale3D":  "0x170",
+                 "OffsetRelativeTransform":  "0x1E0",
+                 "OffsetTeamIndex":  "0xF81",
+                 "OffsetReviveFromDBNOTime":  "0x4E60",
+                 "OffsetMovementStyle":  "0x8CC",
+                 "OffsetCurrentWeapon":  "0xA18",
+                 "OffsetbIsDBNO":  "0x8CA",
+                 "OffsetWeaponData":  "0x658",
+                 "OffsetAmmoCount":  "0x1188",
+                 "OffsetProjectileSpeed":  "0x2534",
+                 "OffsetProjectileGravity":  "0x2538",
+                 "OffsetIsReloadingWeapon":  "0x371",
+                 "OffsetWeaponCoreAnimation":  "0x1768",
+                 "OffsetInfiniteMagazine":  "0x2234",
+                 "OffsetAimPitchMin":  "0x1F6C",
+                 "OffsetWeaponRecoil":  "0x23B8",
+                 "OffsetNoRecoil":  "0x68",
+                 "OffsetFOVMinimum":  "0x22D0",
+                 "OffsetFOVMaximum":  "0x22D4",
+                 "OffsetFortClientSettingsRecord":  "0x318",
+                 "OffsetSettingsFOVMinimum":  "0xB28",
+                 "OffsetSettingsFOVMaximum":  "0xB2C",
+                 "OffsetCameraCachePrivate":  "0x15A0",
+                 "OffsetLastFrameCameraCache":  "0x1EC0",
+                 "OffsetCameraPOVBase":  "0x10",
+                 "OffsetCameraPOVFOV":  "0x34",
+                 "OffsetInteractionComponent":  "0x2958",
+                 "OffsetStartInteractTime":  "0x290",
+                 "OffsetTargetSource":  "0x10C0",
+                 "OffsetWhileCrouched":  "0x10D8",
+                 "OffsetWhileTargeting":  "0x10F0",
+                 "OffsetUseOverrideSpread":  "0x1F65",
+                 "OffsetbUseOverrideBaseSpread":  "0x1F65",
+                 "OffsetFirstShotAccuracy":  "0x261C",
+                 "OffsetCustomTimeDilation":  "0x68",
+                 "OffsetCurrentVehicle":  "0x2D10",
+                 "OffsetMarkerComponent":  "0x3450",
+                 "OffsetMarkerStream":  "0x0288",
+                 "OffsetMarkersTArray":  "0x0048",
+                 "OffsetMarkerBasePosition":  "0x0020",
+                 "OffsetVehicleUseGravity":  "0x86F",
+                 "OffsetVehicleGravityBit":  "7",
+                 "OffsetCustomDepthComponent":  "0x4EE8",
+                 "OffsetChamsEnable":  "0xD0",
+                 "OffsetChamsStencil1":  "0xF1",
+                 "OffsetChamsStencil2":  "0xF2",
+                 "OffsetChamsStencil3":  "0xF3",
+                 "OffsetPrimaryPickupItemEntry":  "0x370",
+                 "OffsetItemDefinition":  "0x10",
+                 "OffsetItemName":  "0x38",
+                 "OffsetItemType":  "0x98",
+                 "OffsetControlRotation":  "0x2F0",
+                 "OffsetCharacterMovement":  "0x300",
+                 "OffsetLastUpdateVelocity":  "0x378",
+                 "OffsetOnSetFirstPersonCamera":  "0x1010",
+                 "OffsetAutoRunOn":  "0xFB9",
+                 "OffsetForceBinaryForward":  "0xFB8",
+                 "OffsetAutoRunWasHoldingForward":  "0xFE8",
+                 "OffsetAutoRunOnBit":  "0x08",
+                 "OffsetForceBinaryForwardBit":  "0x80",
+                 "OffsetAutoRunWasHoldingForwardBit":  "0x01",
+                 "OffsetChargeTime":  "0x11A4",
+                 "OffsetMinChargeTime":  "0x11A8",
+                 "OffsetMaxChargeTime":  "0x11AC",
+                 "OffsetLastFireTime":  "0x1084",
+                 "OffsetLastFireTimeVerified":  "0x108C",
+                 "OffsetCachedFuelComponent":  "0x1348",
+                 "OffsetFuelServerFuel":  "0x130",
+                 "OffsetFuelInfiniteFuel":  "0x2A0",
+                 "OffsetVehicleAttributes":  "0x1320",
+                 "OffsetSeatSwitchCooldown":  "0xD74",
+                 "OffsetPhysicsVehicleConfigs":  "0x1B38",
+                 "OffsetPhysVehKinematic":  "0x0601",
+                 "OffsetPhysVehFlipCooldown":  "0x03B8",
+                 "OffsetPhysVehHoldToExitTime":  "0x0110",
+                 "OffsetPhysVehShallowWaterUpdate":  "0x02BC",
+                 "OffsetMotorcycleVehicleConfigs":  "0x21B0",
+                 "OffsetMotoMaxJumpChargeTime":  "0x0A10",
+                 "OffsetMotoMaxChargeJumpForce":  "0x0A18",
+                 "OffsetMotoMaxJumpForwardAngle":  "0x0A20",
+                 "OffsetMotoJumpChargeGrace":  "0x0A58",
+                 "OffsetMotoJumpGrace":  "0x0A5C",
+                 "OffsetbADSWhileNotOnGround":  "0x5881",
+                 "OffsetbDoNotAllowDoublePump":  "0x4D8",
+                 "OffsetbDoNotAllowDoublePumpBit":  "0x80",
+                 "OffsetViewportClient":  "0x78",
+                 "OffsetDisableWorldRendering":  "0xB0",
+                 "OffsetNoSpreadVenca":  "0x68",
+                 "OffsetOwner":  "0x158",
+                 "OffsetActorOwner":  "0x158",
+                 "OffsetCameraRotation":  "0x2F0",
+                 "OffsetKillScore":  "0xF98",
+                 "OffsetHabaneroComponent":  "0x920",
+                 "OffsetRankedProgress":  "0xD8",
+                 "OffsetbIsTargeting":  "0x215C",
+                 "OffsetbIsCrouched":  "0x0440",
+                 "OffsetMovementMode":  "0x0231",
+                 "OffsetbIsDying":  "0x770",
+                 "OffsetSpectatorPawn":  "0x660",
+                 "OffsetCamMgrViewTarget":  "0x310",
+                 "OffsetSpectatingTarget":  "0xAC0",
+                 "OffsetSpectators":  "0xAC8",
+                 "OffsetPlayerToSpectateOnDeath":  "0x33A8",
+                 "OffsetCalamariViewAngles":  "0x2F0",
+                 "OffsetWeaponOffsetCorrection":  "0x23D0",
+                 "OffsetCurrentHealth":  "0xD1C",
+                 "OffsetMaxHealth":  "0xD20",
+                 "OffsetCurrentShield":  "0xD24",
+                 "OffsetMaxShield":  "0xD28",
+                 "OffsetCurrentOvershield":  "0xD2C",
+                 "OffsetMaxOvershield":  "0xD30",
+                 "CachedComponentSpaceTransforms":  "0x9C8",
+                 "CachedBoneSpaceTransforms":  "0x9B8",
+                 "Mesh_bRecentlyRendered":  "0x7E1",
+                 "Mesh_bRecentlyRenderedBit":  "6",
+                 "PlayerState_bIsABotBit":  "3",
+                 "FortPawn_bIsDBNOBit":  "3",
+                 "FortPawn_bIsDyingBit":  "4",
+                 "RotationInput":  "0x4B0",
+                 "GWORLD_RVA":  "OffsetWorld",
+                 "UWorld_PersistentLevel":  "OffsetPersistentLevel",
+                 "UWorld_GameState":  "OffsetGameState",
+                 "UWorld_OwningGameInstance":  "OffsetOwningGameInstance",
+                 "UGameInstance_LocalPlayers":  "OffsetLocalPlayers",
+                 "UPlayer_PlayerController":  "OffsetLocalPlayerControl",
+                 "APlayerController_AcknowledgedPawn":  "OffsetAcknowledgedPawn",
+                 "APlayerController_PlayerCameraManager":  "OffsetCameraManager",
+                 "APlayerController_ControlRotation":  "OffsetControlRotation",
+                 "APlayerController_FOV":  "OffsetCamFov",
+                 "APawn_PlayerState":  "OffsetPlayerState",
+                 "AActor_RootComponent":  "OffsetRootComponent",
+                 "ACharacter_Mesh":  "OffsetMesh",
+                 "USceneComponent_RelativeLocation":  "OffsetRelativeLocation",
+                 "USceneComponent_ComponentVelocity":  "OffsetComponentVelocity",
+                 "APlayerState_PawnPrivate":  "OffsetPawnPrivate",
+                 "APlayerState_PlayerNamePrivate":  "OffsetPlayerNamePrivate",
+                 "APlayerState_bIsABot":  "OffsetIsABot",
+                 "AGameStateBase_PlayerArray":  "OffsetPlayerArray",
+                 "TeamIndex":  "OffsetTeamIndex",
+                 "CurrentWeapon":  "OffsetCurrentWeapon",
+                 "bIsDBNO":  "OffsetbIsDBNO",
+                 "bIsDying":  "OffsetbIsDying",
+                 "WeaponData":  "OffsetWeaponData",
+                 "AmmoCount":  "OffsetAmmoCount",
+                 "ProjectileSpeed":  "OffsetProjectileSpeed",
+                 "ProjectileGravity":  "OffsetProjectileGravity",
+                 "ItemName":  "OffsetItemName",
+                 "Platform":  "OffsetPlatform",
+                 "HabaneroComponent":  "OffsetHabaneroComponent",
+                 "RankedProgress":  "OffsetRankedProgress",
+                 "ComponentToWorld":  "OffsetComponentToWorld",
+                 "BoneArray":  "OffsetBoneArray",
+                 "CameraLocation":  "OffsetCamPosition",
+                 "CameraRotation":  "OffsetCamRotation",
+                 "CameraFOV":  "OffsetCamFov",
+                 "TARGET_PROCESS":  "FortniteClient-Win64-Shipping.exe",
+                 "PLAYER_HEIGHT":  "1.80",
+                 "EYE_HEIGHT":  "1.60"
+             }
+}
