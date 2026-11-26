@@ -1,3 +1,8 @@
+# LEGACY DUMP — superseded by the operator-supplied 11/24/2026 dump.
+# The authoritative live table is offsets.json (dump_date 2026-11-24), mirrored
+# in include/sdk/offsets.h. GWorld 0x1A821DE8 / key 0xAAA59ADB below belongs to
+# an older build and MUST NOT be used for this client. Kept for reference only.
+
 # Signatures - engine globals
 
 ```cpp

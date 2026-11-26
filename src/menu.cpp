@@ -370,11 +370,15 @@ void Overlay::draw_menu() {
         sliderRow("Lock timeout", &lockTimeout, 100.f, 5000.f, "%.0f ms");
         cfg.lock_timeout_ms = static_cast<int>(lockTimeout);
         toggleRow("Aim at head", &cfg.aim_at_head, "FOV ring", &cfg.aim_fov_ring);
+        float followGain = cfg.aim_follow_gain;
+        sliderRow("Follow gain", &followGain, 0.f, 1.f, "%.2f");
+        cfg.aim_follow_gain = followGain;
         endCard();
 
         section("TARGET & WEAPON");
         beginCard(220.f);
         comboRow("Bone", &cfg.aim_bone, "Head\0Neck\0Chest\0Pelvis\0", 4);
+        toggleRow("Smart bone", &cfg.aim_smart_bone);
         int keyIndex = cfg.aim_key == 0x01 ? 0 : cfg.aim_key == 0x02 ? 1 :
                        cfg.aim_key == 0x04 ? 2 : cfg.aim_key == 0x05 ? 3 : 4;
         const int beforeKey = keyIndex;
@@ -404,6 +408,23 @@ void Overlay::draw_menu() {
         float triggerDelay = static_cast<float>(cfg.trigger_delay);
         sliderRow("Delay", &triggerDelay, 10.f, 400.f, "%.0f ms");
         cfg.trigger_delay = static_cast<int>(triggerDelay);
+        endCard();
+
+        section("WALLPENETRATION", "hold key for one shot window");
+        beginCard(150.f);
+        toggleRow("Bullet clip", &cfg.bullet_clip);
+        int clipKeyIndex = cfg.clip_key == VK_SHIFT ? 0 : cfg.clip_key == VK_CONTROL ? 1 :
+                           cfg.clip_key == VK_MENU ? 2 : 3;
+        const int beforeClipKey = clipKeyIndex;
+        comboRow("Clip key", &clipKeyIndex, "Shift\0Ctrl\0Alt\0LMB\0", 4);
+        if (clipKeyIndex != beforeClipKey) {
+            static const int clipValues[] = { VK_SHIFT, VK_CONTROL, VK_MENU, VK_LBUTTON };
+            cfg.clip_key = clipValues[clipKeyIndex];
+        }
+        float clipHold = cfg.clip_hold_ms;
+        sliderRow("Window", &clipHold, 50.f, 400.f, "%.0f ms");
+        cfg.clip_hold_ms = clipHold;
+        ImGui::TextDisabled("green trace line = clip window active");
         endCard();
     }
 
@@ -501,6 +522,11 @@ void Overlay::draw_menu() {
         ImGui::Text("Mode       %s", cfg.aim_auto ? "AUTO (no key)" : "MANUAL");
         ImGui::Text("Driver     ACE-ADVT kernel read");
         endCard();
+        section("DEBUG");
+        beginCard(90.f);
+        toggleRow("Debug HUD", &cfg.debug_hud);
+        ImGui::TextDisabled("top-left: world/players/pointers/camera/filters");
+        endCard();
         section("CONTROLS");
         beginCard(120.f);
         ImGui::BulletText("INSERT / F8  -  toggle menu");
@@ -514,4 +540,24 @@ void Overlay::draw_menu() {
     ImGui::End();
     m_menu_pos = ImGui::GetWindowPos();
     m_menu_size = ImGui::GetWindowSize();
+
+    // Auto-persist the new 11/24/2026 toggles (this project stores the full
+    // Settings struct in %APPDATA%\fnware\settings.bin; imgui.ini only keeps
+    // the window rectangle). Throttled so slider drags don't thrash the disk.
+    static Settings prev{};
+    static bool havePrev = false;
+    static ULONGLONG lastSave = 0;
+    if (!havePrev) { prev = cfg; havePrev = true; }
+    const bool changed =
+        cfg.debug_hud != prev.debug_hud ||
+        cfg.aim_follow_gain != prev.aim_follow_gain ||
+        cfg.aim_smart_bone != prev.aim_smart_bone ||
+        cfg.bullet_clip != prev.bullet_clip ||
+        cfg.clip_key != prev.clip_key ||
+        cfg.clip_hold_ms != prev.clip_hold_ms;
+    if (changed && GetTickCount64() - lastSave > 400) {
+        save_settings(cfg);
+        prev = cfg;
+        lastSave = GetTickCount64();
+    }
 }

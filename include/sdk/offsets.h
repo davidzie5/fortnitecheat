@@ -294,6 +294,38 @@ inline uintptr_t CameraLocation                    = OffsetCamPosition;
 inline uintptr_t CameraRotation                    = OffsetCamRotation;
 inline uintptr_t CameraFOV                         = OffsetCamFov;
 
+// ---------------------------------------------------------------------------
+// ADDITIONAL OFFSETS — verified against the 11/24/2026 SDK dump supplied by the
+// operator. These extend (do not replace) the dump-derived table above.
+// ---------------------------------------------------------------------------
+inline uintptr_t CurrentDamageStart            = 0x1F20;  // FortWeaponRanged
+inline uintptr_t CurrentAdjustedAimDirection   = 0x1050;  // FortWeaponRanged (operator spec)
+inline uintptr_t OnProjectileSpawned           = 0x1A50;  // FortWeaponRanged delegate
+inline uintptr_t OnRecoilAdded                 = 0x1A60;
+inline uintptr_t CurrentNumBullets             = 0x1EEC;
+inline uintptr_t FortWeapon_bIsChargingWeapon  = 0x370;
+inline uintptr_t FortWeapon_bIsReloadingWeapon = 0x371;
+inline uintptr_t bCheckCollisionsWithoutAbility = 0x371;  // shares the byte with bIsReloadingWeapon
+inline uintptr_t WeaponDataTraceBits           = 0x4D8;   // FortWeaponRangedItemDefinition bitfield
+// Bit ORDER inside 0x4D8 is NOT stated by the dump. Bits 0/1/2 below are a
+// starting hypothesis for bTraceThroughPawns / bTraceThroughWorld /
+// bUseNativeWeaponTrace. `bullet_clip` dumps the byte to the console once per
+// second so the real positions can be confirmed in-game; see CHANGES.md.
+inline uint8_t   BIT_bTraceThroughPawns        = 0;       // UNVERIFIED — dump byte first
+inline uint8_t   BIT_bTraceThroughWorld        = 1;       // UNVERIFIED — dump byte first
+inline uint8_t   BIT_bUseNativeWeaponTrace     = 2;       // UNVERIFIED — dump byte first
+
+inline uintptr_t MovementComponent_Velocity    = 0xD8;    // pawn + CharacterMovement(0x300)
+inline uintptr_t CharacterMovement_bIsCrouched = 0x440;   // bit 1
+inline uint8_t   BIT_bIsCrouched               = 1;
+inline uintptr_t CapsuleHalfHeight             = 0x590;
+inline uintptr_t CapsuleRadius                 = 0x594;
+
+// RotationInput: the 11/24/2026 dump says 0x4B0 (older code used 0x4B8).
+// 0x4B0 is kept; update_camera()/HUD logs the active pair every second.
+inline constexpr uintptr_t RotationInputDump   = 0x4B0;
+inline constexpr uintptr_t RotationInputLegacy = 0x4B8;
+
 // Target process
 inline constexpr const wchar_t* TARGET_PROCESS = L"FortniteClient-Win64-Shipping.exe";
 

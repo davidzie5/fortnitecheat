@@ -123,6 +123,12 @@ private:
     mem::uptr m_last_world = 0;
     mem::uptr m_last_game_state = 0;
     ULONGLONG m_lastCacheDbg = 0;
+
+    // Debug HUD telemetry (published every frame, drawn top-left).
+    int  m_dbg_filters[9]{};   // dead, local, dup, team, bot, pawn-bad, mesh-bad, w2s-fail, drawn
+    const char* m_cam_source = "pov";
+    char m_dbg_aim_info[256]{};
+    float m_dbg_follow_err = 0.f;
     std::vector<mem::uptr> m_fallback_ps;  ///< PlayerState actors from the throttled level scan
 
     Camera m_cam{};
@@ -167,6 +173,18 @@ private:
     FVector   m_aim_smooth_pos{};
     bool      m_aim_have_smooth = false;
     float     m_aim_last_tx = 0.f, m_aim_last_ty = 0.f;
+
+    // Critically damped follow state + sticky-lock arbitration (11/24/2026).
+    FVector   m_follow_vel{};          // pitch/yaw angular velocity
+    double    m_follow_last_t = 0;     // seconds, for the exponential step
+    int       m_head_miss_streak = 0;  // smart-bone: 2 misses -> chest
+    int       m_switch_votes = 0;      // 3 consecutive better-target frames
+    int       m_ease_frames = 0;       // 3-frame ease-in on target switch
+    mem::uptr m_pending_target = 0;
+    FVector   m_user_rot{};            // accumulated player input since last frame
+    std::string m_dbg_lock_name;
+    double    m_dbg_lock_dist = 0;
+    uint64_t  m_clip_until_ms = 0;     // per-shot bullet_clip window
 
     // High-priority writer re-applies the last rotation between render frames
     // so the game cannot drift the view off the locked head.

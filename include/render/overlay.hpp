@@ -154,6 +154,14 @@ struct Settings {
     float  radar_size    = 120.f;
     float  radar_range   = 150.f;
 
+    // ---- 11/24/2026 dump additions ---------------------------------------
+    bool   debug_hud     = false;      ///< top-left live telemetry (always on when set)
+    float  aim_follow_gain = 0.60f;    ///< 0..1, FOV follow vs player input
+    bool   aim_smart_bone = true;      ///< head, chest after 2 misses, pelvis crouched
+    bool   bullet_clip   = false;      ///< off by default — hold clip_key for a shot window
+    int    clip_key      = 0x10;       ///< VK_SHIFT by default
+    float  clip_hold_ms  = 150.f;      ///< per-shot clip window
+
     bool   crosshair     = false;
     bool   streamproof   = false;
 

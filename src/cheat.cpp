@@ -14,6 +14,10 @@
 #include <vector>
 #include <string>
 
+// Bitmask of the aim write paths that succeeded on the last frame:
+// bit0 = PC ControlRotation, bit1 = POV rotation, bit2 = LastFrame POV.
+static int g_aim_write_mask = 0;
+
 static float wrap_angle(float a) {
     while (a > 180.f) a -= 360.f;
     while (a < -180.f) a += 360.f;
@@ -34,25 +38,33 @@ static FVector look_rotation(const FVector& from, const FVector& to) {
 // ControlRotation is often overwritten by game input after our frame; the
 // camera cache POV is what the renderer actually uses. Writing both, then
 // syncing our own W2S state, keeps the crosshair on the target's head.
-static void glue_view(mem::uptr pc, const FVector& desired, Camera& cam, D3DMATRIX& vm) {
+static void glue_view(mem::uptr pc, const FVector& desired, Camera& cam, D3DMATRIX& vm,
+                      bool zero_input = true) {
     if (!mem::good(pc)) return;
+    g_aim_write_mask = 0;
     const bool a = mem::write<FVector>(pc + off::OffsetControlRotation, desired);
-    const FVector zero{};
-    const bool b = mem::write<FVector>(pc + off::RotationInput, zero);
+    if (a) g_aim_write_mask |= 1;
+    if (zero_input) {
+        const FVector zero{};
+        mem::write<FVector>(pc + off::RotationInputDump, zero);
+    }
     bool c = true, d = true;
     const mem::uptr mgr = mem::read_ptr(pc + off::OffsetCameraManager);
     if (mem::good(mgr)) {
         const mem::uptr pov_rot = off::OffsetCameraPOVBase + 0x18; // FMinimalViewInfo::Rotation
         c = mem::write<FVector>(mgr + off::OffsetCameraCachePrivate + pov_rot, desired);
+        if (c) g_aim_write_mask |= 2;
         d = mem::write<FVector>(mgr + off::OffsetLastFrameCameraCache + pov_rot, desired);
+        if (d) g_aim_write_mask |= 4;
     }
     static ULONGLONG last_log = 0;
     const ULONGLONG now = GetTickCount64();
-    if (!a || !b || !c || !d) {
+    if (!a || !c || !d) {
         if (now - last_log > 3000) {
             last_log = now;
-            printf("[aim] write ctrl=%d input=%d pov=%d last=%d err=%s\n",
-                   (int)a, (int)b, (int)c, (int)d, mem::g_drv.LastError().c_str());
+            printf("[aim] write ctrl=%d pov=%d last=%d mask=%d err=%s\n",
+                   (int)a, (int)c, (int)d, g_aim_write_mask,
+                   mem::g_drv.LastError().c_str());
             fflush(stdout);
         }
     }
@@ -280,20 +292,36 @@ void Cheat::set_aim_pin(mem::uptr pc, const FVector& rot, bool on) {
 }
 
 FVector Cheat::smoothAimRotation(const FVector& desired, const Settings& s, bool snapNow) {
-    float alpha = 1.f;
-    if (!snapNow && s.aim_smooth > 1.f)
-        alpha = ImClamp(1.f / s.aim_smooth, 0.08f, 1.f);
-    if (!m_aim_has_current || alpha >= 1.f) {
+    const double t = now_s();
+    double dt = m_follow_last_t > 0 ? (t - m_follow_last_t) : (1.0 / 144.0);
+    m_follow_last_t = t;
+    if (dt < 0.001) dt = 0.001;
+    if (dt > 0.100) dt = 0.100;   // a stall must not explode the integrator
+
+    if (!m_aim_has_current || snapNow) {
         m_aim_current_rot = desired;
+        m_follow_vel = {};
         m_aim_has_current = true;
         return desired;
     }
-    FVector out{};
-    out.x = m_aim_current_rot.x + (desired.x - m_aim_current_rot.x) * alpha;
-    float delta = desired.y - m_aim_current_rot.y;
-    while (delta > 180.f) delta -= 360.f;
-    while (delta < -180.f) delta += 360.f;
-    out.y = m_aim_current_rot.y + delta * alpha;
+
+    // Critically damped spring, integrated separately for pitch and yaw.
+    // omega grows as aim_smooth falls: 1.0 is intentionally near-instant.
+    const double omega = 2.0 / std::max(0.04, (double)s.aim_smooth * 0.25);
+    FVector out = m_aim_current_rot;
+    const double axes[2] = { desired.x, desired.y };
+    double* pos[2] = { &out.x, &out.y };
+    for (int i = 0; i < 2; ++i) {
+        double target = axes[i];
+        if (i == 1) target = m_aim_current_rot.y + wrap_angle((float)(target - m_aim_current_rot.y));
+        double& p = *pos[i];
+        double& v = (i == 0) ? m_follow_vel.x : m_follow_vel.y;
+        const double accel = (target - p) * omega * omega - 2.0 * omega * v;
+        v += accel * dt;
+        p += v * dt;
+        if (i == 1) p = wrap_angle((float)p);
+        if (!std::isfinite(p) || !std::isfinite(v)) { p = target; v = 0; }
+    }
     out.z = 0.f;
     m_aim_current_rot = out;
     return out;
@@ -394,12 +422,40 @@ void Cheat::update_camera(mem::uptr world, mem::uptr pc) {
     const char* source = "invalid";
     bool valid = false;
 
+    // 11/24/2026 dump: the world slots at +0x170/+0x180/+0x464 are live again.
+    // Try the DIRECT read first, with a ±1e7 sanity window around the last
+    // good camera. If it is garbage, fall through to the camera-cache POV
+    // (the renderer's actual view, equivalent to the old ProcessEvent route).
+    if (mem::good(world)) {
+        FVector loc{};
+        FNRot fn{};
+        if (mem::read_raw(world + off::OffsetCamPosition, &loc, sizeof(FVector)) &&
+            mem::read_raw(world + off::OffsetCamRotation, &fn, sizeof(FNRot)) &&
+            finite_vector(loc) && (loc.x || loc.y || loc.z) &&
+            std::isfinite(fn.a) && std::isfinite(fn.b) && std::isfinite(fn.c) &&
+            std::abs(fn.a) <= 1.0 && std::abs(fn.b) <= 1.0 && std::abs(fn.c) <= 1.0) {
+            const bool nearLast = !camera_valid(m_cam) ||
+                (std::abs(loc.x - m_cam.location.x) < 1e7 &&
+                 std::abs(loc.y - m_cam.location.y) < 1e7 &&
+                 std::abs(loc.z - m_cam.location.z) < 1e7);
+            if (nearLast) {
+                const float directFov = mem::read_f32(world + off::OffsetCamFov);
+                next.location = loc;
+                next.rotation = { std::asin(fn.c) * (180.0 / FN_PI),
+                                  std::atan2(-fn.a, fn.b) * (180.0 / FN_PI), 0.0 };
+                next.fov = (directFov >= 20.f && directFov <= 160.f) ? directFov : 80.f;
+                valid = camera_valid(next);
+                if (valid) source = "direct-world";
+            }
+        }
+    }
+
     // Small aligned reads instead of one 52-byte bulk read. The bulk read is
     // rejected on some kernel read paths; that made camera_valid() fail and
     // the old render() early-return suppressed EVERY ESP draw, not just W2S.
     const mem::uptr mgr = mem::good(pc)
         ? mem::read_ptr(pc + off::OffsetCameraManager) : 0;
-    if (mem::good(mgr)) {
+    if (!valid && mem::good(mgr)) {
         const mem::uptr pov = mgr + off::OffsetCameraCachePrivate + off::OffsetCameraPOVBase;
         FVector loc{}, rot{};
         const bool gotLoc = mem::read_raw(pov, &loc, sizeof(FVector));
@@ -461,6 +517,7 @@ void Cheat::update_camera(mem::uptr world, mem::uptr pc) {
 
     m_cam = next;
     m_view_matrix = rot_to_matrix(m_cam.rotation);
+    m_cam_source = source;
 
     static ULONGLONG lastLog = 0;
     const ULONGLONG now = GetTickCount64();
@@ -617,8 +674,12 @@ void Cheat::cache_loop() {
     static size_t rotate = 0;
     if (!next.empty()) {
         rotate %= next.size();
+        // 11/24/2026: a lobby-sized roster (<64) gets a FULL deep refresh every
+        // tick. Draw no longer depends on stale per-player cached pointers.
         constexpr size_t kMaxMetaPerTick = 48;
-        const size_t budget = std::min(kMaxMetaPerTick, next.size());
+        const size_t budget = next.size() <= 64
+            ? next.size()
+            : std::min(kMaxMetaPerTick, next.size());
         for (size_t i = 0; i < budget; ++i) {
             const size_t index = (rotate + i) % next.size();
             refresh_player_meta(next[index], m_local_pawn);
@@ -914,7 +975,8 @@ void Cheat::draw_esp(const Snapshot& snap) {
     const double nowSeconds = now_s();
 
     int filteredDead = 0, filteredLocal = 0, filteredTeam = 0, filteredBot = 0;
-    int filteredDuplicate = 0, filteredPointer = 0, filteredOrigin = 0;
+    int filteredDuplicate = 0, filteredPointer = 0, filteredPawnBad = 0;
+    int filteredMeshBad = 0, filteredOrigin = 0;
     int filteredVisibility = 0, filteredDistance = 0, filteredProjection = 0;
 
     struct EspEntry {
@@ -953,10 +1015,10 @@ void Cheat::draw_esp(const Snapshot& snap) {
         if (s.ignore_bots && p.is_bot) { ++filteredBot; continue; }
 
         const mem::uptr pawn = readPointer(p.player_state + off::APlayerState_PawnPrivate);
-        if (!mem::good(pawn)) { ++filteredPointer; continue; }
+        if (!mem::good(pawn)) { ++filteredPawnBad; continue; }
         const mem::uptr mesh = readPointer(pawn + off::ACharacter_Mesh);
         const mem::uptr root = readPointer(pawn + off::AActor_RootComponent);
-        if (!mem::good(mesh) && !mem::good(root)) { ++filteredPointer; continue; }
+        if (!mem::good(mesh) && !mem::good(root)) { ++filteredMeshBad; continue; }
 
         EspEntry e;
         e.player = &p;
@@ -1156,6 +1218,15 @@ void Cheat::draw_esp(const Snapshot& snap) {
 
     m_dbg_drawn = drawn;
     m_ov->m_dbg_targets = drawn;
+    m_dbg_filters[0] = filteredDead;
+    m_dbg_filters[1] = filteredLocal;
+    m_dbg_filters[2] = filteredDuplicate;
+    m_dbg_filters[3] = filteredTeam;
+    m_dbg_filters[4] = filteredBot;
+    m_dbg_filters[5] = filteredPawnBad;
+    m_dbg_filters[6] = filteredMeshBad;
+    m_dbg_filters[7] = filteredProjection;
+    m_dbg_filters[8] = drawn;
 
     // Aim FOV ring - must be drawn every frame, independent of ESP entries.
     if (s.aim && s.aim_fov_ring) {
@@ -1283,10 +1354,11 @@ void Cheat::draw_esp(const Snapshot& snap) {
     if (nowSeconds - lastEspDebug > 1.0) {
         lastEspDebug = nowSeconds;
         printf("[esp] total=%d drawn=%d skel=%d | dead=%d local=%d team=%d bot=%d dup=%d "
-               "pointer=%d origin=%d vis=%d dist=%d proj=%d\n",
+               "pointer=%d pawnBad=%d meshBad=%d origin=%d vis=%d dist=%d w2sFail=%d\n",
                (int)snap.players.size(), drawn, skeletonDrawn, filteredDead, filteredLocal,
-               filteredTeam, filteredBot, filteredDuplicate, filteredPointer, filteredOrigin,
-               filteredVisibility, filteredDistance, filteredProjection);
+               filteredTeam, filteredBot, filteredDuplicate, filteredPointer, filteredPawnBad,
+               filteredMeshBad, filteredOrigin, filteredVisibility, filteredDistance,
+               filteredProjection);
         fflush(stdout);
     }
 }
@@ -1497,6 +1569,11 @@ void Cheat::do_aim(const Snapshot& snap) {
         m_lockState = 0;
         m_lockLostMs = 0;
         m_aim_has_current = false;
+        m_switch_votes = 0;
+        m_ease_frames = 0;
+        m_pending_target = 0;
+        m_dbg_lock_name.clear();
+        m_dbg_follow_err = 0.f;
         m_ov->m_dbg_aim_locked = 0;
     };
 
@@ -1507,12 +1584,12 @@ void Cheat::do_aim(const Snapshot& snap) {
     const uint64_t now = GetTickCount64();
     const float cx = m_ov->view_cx();
     const float cy = m_ov->view_cy();
-    const int viewW = static_cast<int>(m_ov->viewW);
-    const int viewH = static_cast<int>(m_ov->viewH);
-    const float ox = m_ov->viewX;
-    const float oy = m_ov->viewY;
+    const float aimPx = aimRingRadius();
+    const float stickyPx = aimPx * 2.2f;
 
-    // Resolve a live aim point for one player. No p.pos fallback.
+    static const int aim_slots[4] = { HEAD, NECK, CHEST, PELVIS };
+
+    // Live aim point with 11/24/2026 smart-bone + velocity lead.
     auto aimPoint = [&](const RenderPlayer& p, FVector& out) -> bool {
         if (p.is_dead || p.actor == snap.local_pawn || p.actor == m_local_pawn) return false;
         if (s.team_check && snap.local_team >= 0 && p.team_id == snap.local_team) return false;
@@ -1528,35 +1605,68 @@ void Cheat::do_aim(const Snapshot& snap) {
         FTransform transform{};
         FVector origin{};
         if (!live_origin(root, mesh, origin, transform)) return false;
-        if ((float)(m_cam.location.distance(origin) / 100.0) > s.max_dist) return false;
+        const double distCm = m_cam.location.distance(origin);
+        if (distCm / 100.0 > s.max_dist) return false;
 
-        if (s.aim_at_head && mem::good(mesh)) {
-            FVector head{};
-            if (read_head_live(mesh, head)) {
-                const double height = head.z - origin.z;
-                if (height >= 40.0 && height <= 170.0) {
-                    out = head;
-                    return true;
-                }
+        int slot = aim_slots[(s.aim_bone < 0 || s.aim_bone > 3) ? 0 : s.aim_bone];
+        if (s.aim_smart_bone) {
+            const mem::uptr mv = mem::read_ptr(pawn + off::OffsetCharacterMovement);
+            const bool crouched = mem::good(mv) &&
+                ((mem::read_u8(mv + off::CharacterMovement_bIsCrouched) >> off::BIT_bIsCrouched) & 1);
+            slot = crouched ? PELVIS : (m_head_miss_streak >= 2 ? CHEST : HEAD);
+        }
+
+        bool gotBone = false;
+        FVector point{};
+        if (mem::good(mesh) && (s.aim_smart_bone || s.aim_at_head)) {
+            FVector bones[NBONES]{};
+            if (read_bones_live(mesh, bones) && slot >= 0 && slot < NBONES &&
+                (bones[slot].x || bones[slot].y || bones[slot].z)) {
+                point = bones[slot];
+                gotBone = true;
             }
         }
-        out = { origin.x, origin.y, origin.z + 90.0 };
-        return true;
-    };
+        if (gotBone) {
+            m_head_miss_streak = 0;
+        } else {
+            if (slot == HEAD) ++m_head_miss_streak;
+            point = { origin.x, origin.y, origin.z + (slot == PELVIS ? 55.0 : 90.0) };
+        }
 
-    auto project = [&](const FVector& point, FVector2D& screen) -> bool {
-        return Cheat::project(point, screen);
+        // Ballistic + movement lead against the LIVE bone position.
+        if (s.aim_prediction && mem::good(m_local_pawn)) {
+            const mem::uptr weapon = mem::read_ptr(m_local_pawn + off::CurrentWeapon);
+            const mem::uptr wdata = mem::good(weapon)
+                ? mem::read_ptr(weapon + off::WeaponData) : 0;
+            const float speed = mem::good(wdata)
+                ? mem::read_f32(wdata + off::ProjectileSpeed) : 45000.f;
+            const float grav = mem::good(wdata)
+                ? mem::read_f32(wdata + off::ProjectileGravity) : 0.f;
+            if (speed > 500.f) {
+                FVector vel{};
+                const mem::uptr mv = mem::read_ptr(pawn + off::OffsetCharacterMovement);
+                if (mem::good(mv))
+                    mem::read_raw(mv + off::MovementComponent_Velocity, &vel, sizeof(FVector));
+                if (!vel.x && !vel.y && !vel.z && mem::good(root))
+                    mem::read_raw(root + off::USceneComponent_ComponentVelocity, &vel, sizeof(FVector));
+                const double travel = distCm / (double)speed;
+                point.x += vel.x * travel;
+                point.y += vel.y * travel;
+                point.z += vel.z * travel + 0.5 * (double)grav * 980.0 * travel * travel;
+            }
+        }
+        out = point;
+        return true;
     };
 
     const RenderPlayer* target = nullptr;
     FVector targetPoint{};
+    float targetCross = 0.f;
 
-    // A live lock is followed indefinitely. It is released only on death,
-    // leaving the lobby, or being unreadable for longer than lock_timeout_ms.
     if (mem::good(m_aim_target)) {
         for (const auto& p : snap.players) {
             if (p.actor != m_aim_target) continue;
-            if (p.is_dead) { release(); return; }
+            if (p.is_dead || p.is_dbno) { release(); return; }
             target = &p;
             break;
         }
@@ -1567,54 +1677,146 @@ void Cheat::do_aim(const Snapshot& snap) {
         if (!aimPoint(*target, point) || !project(point, screen)) {
             if (m_lockLostMs == 0) m_lockLostMs = now;
             if (now - m_lockLostMs > static_cast<uint64_t>(s.lock_timeout_ms)) {
-                release();
-                return;
+                release(); return;
             }
-            // Keep the last written view while the target is briefly missing.
             set_aim_pin(pc, m_aim_pin_rot, true);
             m_ov->m_dbg_aim_locked = 1;
             return;
         }
         m_lockLostMs = 0;
         targetPoint = point;
-    } else {
-        // Acquisition: closest head/centre inside the configurable FOV radius.
-        float bestCross = aimRingRadius();
+        targetCross = (float)std::sqrt((screen.x - cx) * (screen.x - cx) +
+                                      (screen.y - cy) * (screen.y - cy));
+        m_dbg_follow_err = targetCross;
+
+        if (targetCross > stickyPx) { release(); return; }
+
+        // A rival must be >40% closer for 3 consecutive frames to steal lock.
+        const RenderPlayer* rival = nullptr;
+        float rivalCross = 1e9f;
+        FVector rivalPoint{};
         for (const auto& p : snap.players) {
-            FVector point{};
-            FVector2D screen{};
+            if (p.actor == m_aim_target) continue;
+            FVector rp{}; FVector2D rs{};
+            if (!aimPoint(p, rp) || !project(rp, rs)) continue;
+            const float c = (float)std::sqrt((rs.x - cx) * (rs.x - cx) +
+                                            (rs.y - cy) * (rs.y - cy));
+            if (c < rivalCross) { rivalCross = c; rival = &p; rivalPoint = rp; }
+        }
+        if (rival && rivalCross < targetCross * 0.6f) {
+            if (++m_switch_votes >= 3) {
+                m_aim_target = rival->actor;
+                m_lockState = rival->player_state;
+                target = rival;
+                targetPoint = rivalPoint;
+                targetCross = rivalCross;
+                m_dbg_follow_err = rivalCross;
+                m_switch_votes = 0;
+                m_ease_frames = 3;            // 3-frame ease-in, no teleport
+            }
+        } else {
+            m_switch_votes = 0;
+        }
+    } else {
+        float bestCross = aimPx;
+        for (const auto& p : snap.players) {
+            FVector point{}; FVector2D screen{};
             if (!aimPoint(p, point) || !project(point, screen)) continue;
-            const float dx = (float)screen.x - cx;
-            const float dy = (float)screen.y - cy;
-            const float cross = std::sqrt(dx * dx + dy * dy);
-            if (cross > aimRingRadius() || cross >= bestCross) continue;
+            const float cross = (float)std::sqrt((screen.x - cx) * (screen.x - cx) +
+                                                (screen.y - cy) * (screen.y - cy));
+            if (cross > aimPx || cross >= bestCross) continue;
             bestCross = cross;
             target = &p;
             targetPoint = point;
+            targetCross = cross;
         }
-        if (!target) { release(); return; }   // no target -> no aim movement
+        if (!target) { release(); return; }
         m_aim_target = target->actor;
         m_lockState = target->player_state;
         m_lockLostMs = 0;
-        m_aim_has_current = false;            // interpolate from the live view
+        m_dbg_follow_err = targetCross;
+        m_ease_frames = 3;
     }
 
-    // Absolute UE rotation that points at the target head/centre.
-    const FVector desired = look_rotation(m_cam.location, targetPoint);
-    const FVector base = m_aim_has_current ? m_aim_current_rot : m_cam.rotation;
-    const float alpha = (s.smooth_factor < 0.05f) ? 0.05f :
-                        (s.smooth_factor > 1.f ? 1.f : s.smooth_factor);
-    FVector applied{};
-    applied.x = base.x + wrap_angle(desired.x - base.x) * alpha;
-    applied.y = base.y + wrap_angle(desired.y - base.y) * alpha;
-    applied.z = 0.f;
-    m_aim_current_rot = applied;
-    m_aim_has_current = true;
+    m_dbg_lock_name = target->name.empty() ? std::string("player") : target->name;
+    m_dbg_lock_dist = m_cam.location.distance(targetPoint) / 100.0;
 
-    glue_view(pc, applied, m_cam, m_view_matrix);
-    set_aim_pin(pc, applied, true);
+    // Critically damped follow; a switch eases in over 3 frames.
+    Settings follow = s;
+    if (m_ease_frames > 0) { follow.aim_smooth = 0.12f; --m_ease_frames; }
+    const FVector desired = look_rotation(m_cam.location, targetPoint);
+    const FVector applied = smoothAimRotation(desired, follow, !m_aim_has_current);
+
+    // FOV follow gain: the player can still nudge the view with RotationInput.
+    const float gain = ImClamp(s.aim_follow_gain, 0.f, 1.f);
+    const FVector ri = mem::read<FVector>(pc + off::RotationInputDump);
+    m_user_rot.x += ri.x;
+    m_user_rot.y += ri.y;
+    FVector finalRot = applied;
+    finalRot.x += m_user_rot.x * (1.f - gain);
+    finalRot.y = wrap_angle(applied.y + m_user_rot.y * (1.f - gain));
+    finalRot.z = 0.f;
+    m_user_rot = {};
+
+    // ---- bullet_clip: per-shot wall penetration window --------------------
+    bool clipActive = false;
+    if (s.bullet_clip) {
+        if (m_ov->key_held(s.clip_key))
+            m_clip_until_ms = now + static_cast<uint64_t>(s.clip_hold_ms);
+        clipActive = now < m_clip_until_ms;
+    }
+    if (clipActive) {
+        const mem::uptr weapon = mem::read_ptr(m_local_pawn + off::CurrentWeapon);
+        if (mem::good(weapon)) {
+            FVector dir = targetPoint - m_cam.location;
+            const double len = dir.distance({ 0, 0, 0 });
+            if (len > 1.0) { dir.x /= len; dir.y /= len; dir.z /= len; }
+            const bool w1 = mem::write<FVector>(weapon + off::CurrentDamageStart, m_cam.location);
+            const bool w2 = mem::write<FVector>(weapon + off::CurrentAdjustedAimDirection, dir);
+            uint8_t flags = mem::read_u8(weapon + off::bCheckCollisionsWithoutAbility);
+            flags &= static_cast<uint8_t>(~1u);
+            const bool w3 = mem::write<uint8_t>(weapon + off::bCheckCollisionsWithoutAbility, flags);
+            const mem::uptr wdata = mem::read_ptr(weapon + off::WeaponData);
+            bool w4 = false;
+            uint8_t bits = 0;
+            if (mem::good(wdata)) {
+                bits = mem::read_u8(wdata + off::WeaponDataTraceBits);
+                bits |= static_cast<uint8_t>(1u << off::BIT_bTraceThroughPawns);
+                bits |= static_cast<uint8_t>(1u << off::BIT_bTraceThroughWorld);
+                bits |= static_cast<uint8_t>(1u << off::BIT_bUseNativeWeaponTrace);
+                w4 = mem::write<uint8_t>(wdata + off::WeaponDataTraceBits, bits);
+            }
+            static ULONGLONG lastClipLog = 0;
+            if (now - lastClipLog >= 1000) {
+                lastClipLog = now;
+                printf("[clip] wdata=%llX bits=0x%02X write=%d flags=0x%02X write=%d "
+                       "dmg=%d dir=%d  (bit order UNVERIFIED — dump byte first)\n",
+                       (unsigned long long)wdata, bits, (int)w4, flags, (int)w3,
+                       (int)w1, (int)w2);
+                fflush(stdout);
+            }
+        }
+    }
+
+    glue_view(pc, finalRot, m_cam, m_view_matrix);
+    set_aim_pin(pc, finalRot, true);
     m_ov->m_dbg_aim_locked = 1;
-    m_ov->m_dbg_aim_cross = 0.f;
+    m_ov->m_dbg_aim_cross = targetCross;
+
+    // Verification line: green while the clip window is active, white otherwise.
+    if (s.bullet_clip) {
+        FVector2D impact{};
+        if (project(targetPoint, impact)) {
+            const Color trace = clipActive ? Color{ 0.20f, 1.f, 0.30f, 0.75f }
+                                           : Color{ 1.f, 1.f, 1.f, 0.35f };
+            m_ov->draw_line(cx, cy, (float)impact.x, (float)impact.y, trace, 1.f);
+        }
+    }
+
+    std::snprintf(m_dbg_aim_info, sizeof(m_dbg_aim_info),
+                  "lock=%s %.0fm err=%.0fpx gain=%.2f switch=%d ease=%d writes=%d clip=%d",
+                  m_dbg_lock_name.c_str(), m_dbg_lock_dist, m_dbg_follow_err,
+                  gain, m_switch_votes, m_ease_frames, g_aim_write_mask, (int)clipActive);
 }
 
 void Cheat::publish() {
@@ -1732,5 +1934,24 @@ void Cheat::render() {
                  snap->world_ok ? "ok" : "no", snap->array_count,
                  m_dbg_drawn, m_cam.fov);
         m_ov->draw_text(16.f, 16.f, buf, { 1.f, 1.f, 1.f, 0.85f }, 14.f);
+    }
+
+    // Debug HUD — always visible when enabled, independent of the menu.
+    if (s.debug_hud) {
+        char l1[256], l2[256], l3[256];
+        std::snprintf(l1, sizeof(l1),
+            "world_ok=%d players=%d pawn=%llX ps=%llX cam=(%.1f,%.1f,%.1f) fov=%.1f src=%s",
+            (int)snap->world_ok, (int)snap->players.size(),
+            (unsigned long long)m_local_pawn, (unsigned long long)m_local_player_state,
+            m_cam.location.x, m_cam.location.y, m_cam.location.z, m_cam.fov, m_cam_source);
+        std::snprintf(l2, sizeof(l2),
+            "filters dead=%d local=%d dup=%d team=%d bot=%d pawnBad=%d meshBad=%d w2s=%d drawn=%d",
+            m_dbg_filters[0], m_dbg_filters[1], m_dbg_filters[2], m_dbg_filters[3],
+            m_dbg_filters[4], m_dbg_filters[5], m_dbg_filters[6], m_dbg_filters[7],
+            m_dbg_filters[8]);
+        const Color hud{ 0.75f, 1.f, 0.55f, 0.95f };
+        m_ov->draw_text(8.f, 8.f, l1, hud, 12.f);
+        m_ov->draw_text(8.f, 24.f, l2, hud, 12.f);
+        if (m_dbg_aim_info[0]) m_ov->draw_text(8.f, 40.f, m_dbg_aim_info, hud, 12.f);
     }
 }
