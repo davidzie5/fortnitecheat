@@ -89,6 +89,7 @@
 #include <windows.h>
 #include <windowsx.h> // GET_X_LPARAM(), GET_Y_LPARAM()
 #include <tchar.h>
+#include <string>
 #include <dwmapi.h>
 
 // Using XInput for gamepad (will load DLL dynamically)

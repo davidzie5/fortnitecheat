@@ -483,18 +483,39 @@ void Cheat::cache_loop() {
     // version re-read ~20 fields per player every 2 ms, saturated the single
     // kernel read channel and made the render thread wait seconds for camera
     // and transform reads. Positions are read live on the render thread.
-    if (!decrypt_world()) {
-        if (!world_looks_valid(m_uworld)) return; // keep the last good world
-    }
+    const ULONGLONG dbgNow = GetTickCount64();
+    const bool dbg = dbgNow - m_lastCacheDbg >= 1000;
+    if (dbg) m_lastCacheDbg = dbgNow;
+
+    const bool dec = decrypt_world();
+    mem::uptr dbgGI = 0, dbgLP = 0, dbgPL = 0, dbgPC = 0, dbgGS = 0, dbgArr = 0;
+    int dbgN = -1, dbgGood = 0;
+    auto logCache = [&]() {
+        if (!dbg) return;
+        printf("[cache] world=%llX dec=%d gi=%llX lp=%llX pl=%llX pc=%llX gs=%llX "
+               "arr=%llX n=%d good=%d\n",
+               (unsigned long long)m_uworld, (int)dec,
+               (unsigned long long)dbgGI, (unsigned long long)dbgLP,
+               (unsigned long long)dbgPL, (unsigned long long)dbgPC,
+               (unsigned long long)dbgGS, (unsigned long long)dbgArr,
+               dbgN, dbgGood);
+        fflush(stdout);
+    };
+
+    if (!dec && !world_looks_valid(m_uworld)) { logCache(); return; } // keep last good world
 
     const mem::uptr game_instance = mem::read_ptr(m_uworld + off::UWorld_OwningGameInstance);
-    if (!mem::good(game_instance)) return;
+    dbgGI = game_instance;
+    if (!mem::good(game_instance)) { logCache(); return; }
     const mem::uptr local_players = mem::read_ptr(game_instance + off::UGameInstance_LocalPlayers);
-    if (!mem::good(local_players)) return;
+    dbgLP = local_players;
+    if (!mem::good(local_players)) { logCache(); return; }
     const mem::uptr local_player = mem::read_ptr(local_players);
-    if (!mem::good(local_player)) return;
+    dbgPL = local_player;
+    if (!mem::good(local_player)) { logCache(); return; }
     const mem::uptr pc = mem::read_ptr(local_player + off::UPlayer_PlayerController);
-    if (!mem::good(pc)) return;
+    dbgPC = pc;
+    if (!mem::good(pc)) { logCache(); return; }
     m_player_controller = pc;
 
     m_local_pawn = mem::read_ptr(pc + off::APlayerController_AcknowledgedPawn);
@@ -508,15 +529,57 @@ void Cheat::cache_loop() {
     }
 
     const mem::uptr game_state = mem::read_ptr(m_uworld + off::UWorld_GameState);
-    if (!mem::good(game_state)) return;
+    dbgGS = game_state;
+    if (!mem::good(game_state)) { m_players.clear(); m_player_count = 0; logCache(); return; }
+
+    // A new world or game state invalidates every old entry: rebuild, don't merge.
+    if (m_uworld != m_last_world || game_state != m_last_game_state) {
+        m_players.clear();
+        m_last_world = m_uworld;
+        m_last_game_state = game_state;
+        m_fallback_ps.clear();
+    }
+
     const mem::uptr array = mem::read_ptr(game_state + off::AGameStateBase_PlayerArray);
     const int count = mem::read_i32(game_state + off::AGameStateBase_PlayerArray + 8);
-    if (!mem::good(array) || count <= 0 || count > 300) return;
-    m_player_array = array;
-    m_player_count = count;
+    dbgArr = array;
+    dbgN = count;
 
-    std::vector<mem::uptr> ps_list((size_t)count, 0);
-    if (!mem::read_raw(array, ps_list.data(), (size_t)count * sizeof(mem::uptr))) return;
+    std::vector<mem::uptr> ps_list;
+    if (mem::good(array) && count > 0 && count <= 300) {
+        ps_list.assign((size_t)count, 0);
+        if (mem::read_raw(array, ps_list.data(), ps_list.size() * sizeof(mem::uptr))) {
+            m_player_array = array;
+            m_player_count = count;
+        } else {
+            ps_list.clear();
+            m_player_array = 0;
+            m_player_count = 0;
+        }
+    } else {
+        m_player_array = 0;
+        m_player_count = 0;
+    }
+
+    // Fallback: a GameState whose PlayerArray stays at 0/1 for 5s (common on a
+    // pre-match state or a moved TArray) -> use PlayerState actors from the
+    // throttled level-actor walk in scan_chests(). No extra kernel reads.
+    static ULONGLONG lowSince = 0;
+    if (ps_list.size() < 2) {
+        if (!lowSince) lowSince = dbgNow;
+        if (dbgNow - lowSince >= 5000) {
+            std::vector<mem::uptr> fb;
+            if (scan_player_states(fb) && fb.size() > ps_list.size()) {
+                ps_list = std::move(fb);
+                m_player_array = 0;
+                m_player_count = (int)ps_list.size();
+            }
+        }
+    } else {
+        lowSince = 0;
+    }
+
+    if (ps_list.empty()) { m_players.clear(); logCache(); return; }
 
     std::unordered_map<mem::uptr, size_t> previous;
     previous.reserve(m_players.size() * 2 + 1);
@@ -524,10 +587,11 @@ void Cheat::cache_loop() {
         previous[m_players[i].player_state] = i;
 
     std::vector<Player> next;
-    next.reserve((size_t)count);
+    next.reserve(ps_list.size());
     int added = 0;
     for (mem::uptr ps : ps_list) {
         if (!mem::good(ps)) continue;
+        ++dbgGood;
         const auto it = previous.find(ps);
         if (it != previous.end()) {
             next.push_back(std::move(m_players[it->second]));
@@ -565,6 +629,7 @@ void Cheat::cache_loop() {
     m_players = std::move(next);
     m_last_good_cache_t = now_s();
     m_cache_fail_streak = 0;
+    logCache();
 }
 void Cheat::read_bones(mem::uptr mesh, FVector* out) {
     if (!mem::good(mesh) || !out) return;
@@ -596,13 +661,12 @@ void Cheat::read_bones(mem::uptr mesh, FVector* out) {
     }
 }
 
-void Cheat::scan_chests() {
-    const ULONGLONG now = GetTickCount64();
-    if (now - m_lastChestScan < 500) return;
-    m_lastChestScan = now;
-    if (!mem::good(m_uworld) || !m_ov) return;
+// Shared level-actor walk for the chest finder and the PlayerArray fallback.
+// Same chain, same +8/+0x10 TArray assumptions — no new kernel reads.
+bool Cheat::read_level_actors(std::vector<mem::uptr>& actors) {
+    actors.clear();
+    if (!mem::good(m_uworld)) return false;
 
-    std::vector<mem::uptr> actors;
     auto readArray = [&](mem::uptr array) -> bool {
         if (!mem::good(array)) return false;
         const int count = mem::read_i32(array + 8);
@@ -635,8 +699,28 @@ void Cheat::scan_chests() {
             if (actors.empty()) readArray(firstLevel + off::OffsetActorsArray);
         }
     }
-    if (actors.empty()) {
+    return !actors.empty();
+}
+
+// PlayerState actors harvested by scan_chests' single 500ms pass. Since the
+// chest scan already reads every actor's class name, this path costs nothing
+// extra and survives a wrong/stale AGameStateBase_PlayerArray offset.
+bool Cheat::scan_player_states(std::vector<mem::uptr>& out) {
+    out = m_fallback_ps;
+    return !out.empty();
+}
+
+void Cheat::scan_chests() {
+    const ULONGLONG now = GetTickCount64();
+    if (now - m_lastChestScan < 500) return;
+    m_lastChestScan = now;
+    if (!mem::good(m_uworld) || !m_ov) return;
+    m_fallback_ps.clear();
+
+    std::vector<mem::uptr> actors;
+    if (!read_level_actors(actors)) {
         m_chests.clear();
+        m_fallback_ps.clear();
         m_chest_debug = "no actor array resolved";
         return;
     }
@@ -669,6 +753,10 @@ void Cheat::scan_chests() {
         std::string lower = name;
         std::transform(lower.begin(), lower.end(), lower.begin(),
                        [](unsigned char ch) { return (char)std::tolower(ch); });
+        // Same decoded class name already pays for itself here: keep every
+        // AFortPlayerState* for the PlayerArray fallback (no extra reads).
+        if (lower.find("playerstate") != std::string::npos && m_fallback_ps.size() < 128)
+            m_fallback_ps.push_back(actor);
         const bool isContainer =
             lower.find("chest") != std::string::npos ||
             lower.find("container") != std::string::npos ||
@@ -905,6 +993,13 @@ void Cheat::draw_esp(const Snapshot& snap) {
     constexpr int kMaxDraw = 80;
     constexpr int kMaxSkeleton = 12;
 
+    // Frozen-entry guard: a real world point moves on screen whenever the
+    // camera rotates. A box that stays pixel-identical across two turning
+    // frames is a stale coordinate set from a killed/despawned player.
+    struct ProjTrack { FVector2D pos{}; FVector rot{}; int stuck = 0; };
+    static std::unordered_map<mem::uptr, ProjTrack> tracks;
+    if (tracks.size() > 512) tracks.clear();
+
     for (const auto& e : entries) {
         const RenderPlayer& p = *e.player;
         FVector topWorld = e.origin;
@@ -934,6 +1029,19 @@ void Cheat::draw_esp(const Snapshot& snap) {
             ++filteredProjection;
             continue;
         }
+
+        ProjTrack& tr = tracks[e.player->player_state];
+        const double rotDelta = std::abs(cam.rotation.x - tr.rot.x) +
+                                std::abs(cam.rotation.y - tr.rot.y);
+        if (rotDelta > 0.05 &&
+            std::abs(headScreen.x - tr.pos.x) < 0.1 &&
+            std::abs(headScreen.y - tr.pos.y) < 0.1) {
+            if (++tr.stuck >= 2) { ++filteredProjection; continue; }
+        } else {
+            tr.stuck = 0;
+        }
+        tr.pos = headScreen;
+        tr.rot = cam.rotation;
 
         const bool offscreen = headScreen.x < ox || headScreen.x > ox + sw ||
                                headScreen.y < oy || headScreen.y > oy + sh;

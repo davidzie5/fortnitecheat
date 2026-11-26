@@ -244,6 +244,18 @@ inline uintptr_t RotationInput                  = 0x4B0; // retained from prior 
 
 // ---------------------------------------------------------------------------
 // Legacy aliases consumed by src/cheat.cpp
+//
+// Offset provenance / live verification (FortniteClient-Win64-Shipping.exe,
+// SDK dump version 43.10-live-sdk, verified in-session 2026-11-26):
+//   UWorld_GameState          = OffsetGameState      = 0x1D0
+//   UWorld_OwningGameInstance = OffsetOwningGameInstance = 0x248
+//   AGameStateBase_PlayerArray = OffsetPlayerArray   = 0x290
+//     TArray layout: data ptr +0x0, count (int32) +0x8, capacity +0xC
+//   camera POV: pc + 0x330 -> mgr + 0x15A0 -> POV + 0x10  (CONFIRMED live:
+//   [camera] source=pov, sane pos/rot/fov). The GameState/PlayerArray pair is
+//   dump-derived and still pending the in-match [cache] log; cache_loop() now
+//   prints that chain once a second and falls back to decoded PlayerState
+//   actors from the level walk if this pair is stale.
 // ---------------------------------------------------------------------------
 inline uintptr_t GWORLD_RVA                       = OffsetWorld;
 inline uintptr_t UWorld_PersistentLevel           = OffsetPersistentLevel;

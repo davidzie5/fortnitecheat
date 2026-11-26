@@ -120,6 +120,10 @@ private:
     int m_player_count = 0;
     int m_local_team = -1;
     int m_dbg_drawn = 0;
+    mem::uptr m_last_world = 0;
+    mem::uptr m_last_game_state = 0;
+    ULONGLONG m_lastCacheDbg = 0;
+    std::vector<mem::uptr> m_fallback_ps;  ///< PlayerState actors from the throttled level scan
 
     Camera m_cam{};
     D3DMATRIX m_view_matrix{};
@@ -133,6 +137,8 @@ private:
     void publish();
     void cache_loop();
     void apply_weapon_mods();
+    bool read_level_actors(std::vector<mem::uptr>& actors);
+    bool scan_player_states(std::vector<mem::uptr>& out);
     void update_camera(mem::uptr world, mem::uptr pc);
     bool decrypt_world();
     bool world_looks_valid(mem::uptr world) const;
